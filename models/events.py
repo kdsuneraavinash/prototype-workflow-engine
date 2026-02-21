@@ -2,9 +2,9 @@ import abc
 
 from pydantic import BaseModel
 
-from models.task import Task, TaskDefinition
-from models.values import TaskId
-from models.worker import WorkerState
+from models.task import TaskDefinition
+from models.values import TaskId, WorkerId
+from models.worker import WorkerProperties
 
 
 class EngineEvent(BaseModel, abc.ABC):
@@ -12,18 +12,27 @@ class EngineEvent(BaseModel, abc.ABC):
 
 
 class WorkerRegistrationEvent(EngineEvent):
-    state: WorkerState
-    """initial state of the worker"""
+    worker_id: WorkerId
+    """id of the worker registering"""
+
+    properties: WorkerProperties
+    """initial properties of the worker"""
 
 
 class TaskCompletionEvent(EngineEvent):
     task_id: TaskId
     """id of the task that completed"""
 
+    energy_consumed: float
+    """energy consumed by the task in watt-seconds"""
+
 
 class WorkerUpdateEvent(EngineEvent):
-    state: WorkerState
-    """updated state of the worker"""
+    worker_id: WorkerId
+    """id of the worker registering"""
+
+    properties: WorkerProperties
+    """initial properties of the worker"""
 
 
 class WorkflowSubmissionEvent(EngineEvent):

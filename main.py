@@ -1,6 +1,12 @@
+import typer
+from server.core import app
+
+import uvicorn
+
+
 def main():
-    print("Hello from pluggable-scheduler!")
+    uvicorn.run(app, host="127.0.0.1", port=8000)
 
 
 if __name__ == "__main__":
-    main()
+    typer.run(main)

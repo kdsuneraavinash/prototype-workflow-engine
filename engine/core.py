@@ -1,7 +1,9 @@
 import abc
-from typing import Callable
+import time
+from typing import Awaitable, Callable
+import uuid
 
-from models.commands import EngineCommand
+from models.commands import EngineCommand, StartTaskCommand
 from models.events import (
     EngineEvent,
     TaskCompletionEvent,
@@ -11,20 +13,28 @@ from models.events import (
 )
 from models.values import TaskId, WorkerId
 from models.worker import WorkerState
-from models.task import Task
+from models.task import Task, TaskState
 
 
-class CoreEngine(abc.ABC):
+TIME_BETWEEN_SCHEDULING = 1.0
+
+
+class CoreEngine:
     """
     Base class for the core engine that processes events from workers and emits commands back to workers. It defines the
     main event loop and the abstract methods that need to be implemented by any concrete engine implementation.
     """
 
-    def __init__(self, emit_callback: Callable[[EngineCommand], None], scheduler: "SchedulerStrategy"):
+    tasks: dict[TaskId, Task] = {}
+    workers: dict[WorkerId, WorkerState] = {}
+
+    def __init__(self, emit_callback: Callable[[EngineCommand], Awaitable[None]], scheduler: "SchedulerStrategy"):
         self.emit_callback = emit_callback
         self.scheduler = scheduler
+        self.engine_start_time = time.time()
+        self.last_scheduled_at = 0.0
 
-    def consume(self, event: EngineEvent):
+    async def consume(self, event: EngineEvent):
         """Process an incoming event from a worker and dispatch it to the appropriate handler method."""
         if isinstance(event, WorkerRegistrationEvent):
             return self.handle_worker_registration(event)
@@ -36,29 +46,95 @@ class CoreEngine(abc.ABC):
             return self.handle_workflow_submission(event)
         raise ValueError(f"Unknown event type: {type(event)}")
 
-    def emit(self, command: EngineCommand):
+    async def emit(self, command: EngineCommand):
         """Emit a command back to the workers using the provided callback."""
-        self.emit_callback(command)
+        await self.emit_callback(command)
 
-    @abc.abstractmethod
-    def handle_worker_registration(self, event: WorkerRegistrationEvent):
+    async def handle_worker_registration(self, event: WorkerRegistrationEvent):
         """Handle the registration of a new worker."""
-        raise NotImplementedError()
+        self.workers[event.worker_id] = WorkerState(
+            id=event.worker_id,
+            is_ready=True,
+            scheduled_task_id=None,
+            properties=event.properties,
+        )
+        await self.trigger_scheduling()
 
-    @abc.abstractmethod
-    def handle_worker_update(self, event: WorkerUpdateEvent):
+    async def handle_worker_update(self, event: WorkerUpdateEvent):
         """Handle updates from workers, such as status changes or resource availability."""
-        raise NotImplementedError()
+        assert event.worker_id in self.workers, f"Received update for unknown worker: {event.worker_id}"
+        self.workers[event.worker_id].properties = event.properties
+        await self.trigger_scheduling()
 
-    @abc.abstractmethod
-    def handle_task_completion(self, event: TaskCompletionEvent):
+    async def handle_task_completion(self, event: TaskCompletionEvent):
         """Handle the completion of a task, including success or failure."""
-        raise NotImplementedError()
+        assert event.task_id in self.tasks, f"Received completion for unknown task: {event.task_id}"
+        current_task = self.tasks[event.task_id]
+        current_task.state.is_schedulable = False
+        current_task.state.is_scheduled = False
+        current_task.state.executing_worker_id = None
+        assert current_task.state.started_at is not None
+        current_task.state.completed_at = time.time()
+        current_task.state.energy_consumed = event.energy_consumed
+        current_task.state.qos_penalty = (
+            current_task.state.started_at - self.engine_start_time
+        ) * current_task.definition.priority
+        self.mark_schedulable_tasks()
+        await self.trigger_scheduling()
 
-    @abc.abstractmethod
-    def handle_workflow_submission(self, event: WorkflowSubmissionEvent):
+    async def handle_workflow_submission(self, event: WorkflowSubmissionEvent):
         """Handle the submission of a new workflow, which may consist of multiple tasks."""
-        raise NotImplementedError()
+        for task_def in event.tasks:
+            task_id = TaskId(value=uuid.uuid4().hex)
+            self.tasks[task_id] = Task(
+                id=task_id,
+                definition=task_def,
+                state=TaskState(
+                    is_schedulable=False,
+                    is_scheduled=False,
+                    executing_worker_id=None,
+                    started_at=None,
+                    completed_at=None,
+                    energy_consumed=None,
+                    qos_penalty=None,
+                ),
+            )
+        self.mark_schedulable_tasks()
+        await self.trigger_scheduling()
+
+    def mark_schedulable_tasks(self):
+        """Mark tasks as schedulable if all their dependencies have been completed."""
+        for task in self.tasks.values():
+            if all(
+                dep_id not in self.tasks or self.tasks[dep_id].state.completed_at is not None
+                for dep_id in task.definition.dependencies
+            ):
+                task.state.is_schedulable = True
+
+    async def trigger_scheduling(self):
+        """Trigger the scheduling process to assign tasks to workers based on the current state."""
+        if time.time() - self.last_scheduled_at < TIME_BETWEEN_SCHEDULING:
+            return
+        self.last_scheduled_at = time.time()
+        scheduling_result = await self.scheduler.schedule(list(self.workers.values()), list(self.tasks.values()))
+        if scheduling_result is None:
+            return
+        worker_id, task_id = scheduling_result
+        task = self.tasks[task_id]
+        assert self.workers[worker_id].is_compatible(task), f"incompatible worker {worker_id} to task {task_id}"
+        assert not task.state.is_scheduled, f"already scheduled task {task_id}"
+        assert self.workers[worker_id].is_ready, f"not ready worker {worker_id}"
+        await self.emit(
+            StartTaskCommand(
+                worker_id=worker_id,
+                task_id=task_id,
+                task_definition=task.definition,
+            )
+        )
+        task.state.is_scheduled = True
+        task.state.executing_worker_id = worker_id
+        task.state.started_at = time.time()
+        self.workers[worker_id].scheduled_task_id = task_id
 
 
 class SchedulerStrategy(abc.ABC):
@@ -68,6 +144,6 @@ class SchedulerStrategy(abc.ABC):
     """
 
     @abc.abstractmethod
-    def schedule(self, workers: list[WorkerState], tasks: list[Task]) -> tuple[WorkerId, TaskId]:
+    async def schedule(self, workers: list[WorkerState], tasks: list[Task]) -> tuple[WorkerId, TaskId] | None:
         """Determine which worker should execute which task based on the current state."""
         raise NotImplementedError()
