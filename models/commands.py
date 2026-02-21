@@ -7,8 +7,11 @@ from models.task import TaskDefinition
 from models.values import TaskId, WorkerId
 
 
+EngineCommandTypes = Literal["start_task", "not_set"]
+
+
 class EngineCommand(BaseModel, abc.ABC):
-    type: Literal["start_task", "not_set"] = "not_set"
+    type: EngineCommandTypes = "not_set"
 
     worker_id: WorkerId
     """id of the worker to start the task on"""
@@ -23,7 +26,7 @@ class EngineCommand(BaseModel, abc.ABC):
 
 
 class StartTaskCommand(EngineCommand):
-    type = "start_task"
+    type: EngineCommandTypes = "start_task"
 
     task_id: TaskId
     """id of the task to start"""
