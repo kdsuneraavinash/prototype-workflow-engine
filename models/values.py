@@ -13,3 +13,10 @@ class TaskId(BaseModel):
     """id of the task"""
 
     model_config = ConfigDict(frozen=True)
+
+
+class QueueId(BaseModel):
+    value: str
+    """id of the queue"""
+
+    model_config = ConfigDict(frozen=True)
