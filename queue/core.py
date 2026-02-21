@@ -1,25 +1,25 @@
 import abc
 from typing import Callable
 
-from models.values import QueueId
+from models.values import WorkerId
 
 
-class CoreQueue(abc.ABC):
+class CoreConnector(abc.ABC):
     """
     Base class for Queue (RabbitMQ, Redis, etc.) implementations.
     """
 
     @abc.abstractmethod
-    async def publish(self, queue_id: QueueId, message: str) -> None:
-        """Publish a message to the queue."""
+    async def connect(self, worker_id: WorkerId) -> None:
+        """Connect to the connection for the specified worker."""
         raise NotImplementedError()
 
     @abc.abstractmethod
-    async def consume(self, queue_id: QueueId, callback: Callable[[str], None]) -> None:
-        """Consume messages from the queue and process them using the provided callback."""
+    async def send(self, worker_id: WorkerId, message: str) -> None:
+        """Send a message to the connection for the specified worker."""
         raise NotImplementedError()
 
     @abc.abstractmethod
-    async def close(self) -> None:
-        """Close the connection to the queue."""
+    async def consume(self, worker_id: WorkerId, callback: Callable[[str], None]) -> None:
+        """Start consuming messages from the connection for the specified worker."""
         raise NotImplementedError()

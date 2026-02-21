@@ -1,31 +1,44 @@
 import asyncio
 from typing import Callable
+
 import aio_pika
 
+from models.values import WorkerId
+from queue.core import CoreConnector
 
-from models.values import QueueId
-from queue.core import CoreQueue
 
+class RabbitMQConnector(CoreConnector):
+    engine_to_worker_queues: dict[WorkerId, aio_pika.abc.AbstractQueue] = {}
+    worker_to_engine_queues: dict[WorkerId, aio_pika.abc.AbstractQueue] = {}
 
-class RabbitMQQueue(CoreQueue):
-    async def connect(self, url: str) -> None:
-        self.url = url
-        self.connection = await aio_pika.connect_robust(url, loop=asyncio.get_event_loop())
+    async def initialize(self) -> None:
+        self.connection: aio_pika.abc.AbstractRobustConnection = await aio_pika.connect_robust(
+            "amqp://guest:guest@localhost/", loop=asyncio.get_event_loop()
+        )
 
-    async def publish(self, queue_id: QueueId, message: str) -> None:
+    async def connect(self, worker_id: WorkerId) -> None:
+        """Connect to the RabbitMQ instance for the specified worker."""
         async with self.connection:
             channel = await self.connection.channel()
-            await channel.default_exchange.publish(aio_pika.Message(body=message.encode()), routing_key=queue_id.value)
+            engine_to_worker_queue = await channel.declare_queue(worker_id.value + "_engine_to_worker")
+            worker_to_engine_queue = await channel.declare_queue(worker_id.value + "_worker_to_engine")
+            self.engine_to_worker_queues[worker_id] = engine_to_worker_queue
+            self.worker_to_engine_queues[worker_id] = worker_to_engine_queue
 
-    async def consume(self, queue_id: QueueId, callback: Callable[[str], None]) -> None:
+    async def send(self, worker_id: WorkerId, message: str) -> None:
+        """Send a message to the RabbitMQ instance for the specified worker."""
         async with self.connection:
             channel = await self.connection.channel()
-            queue = await channel.declare_queue(queue_id.value, durable=True)
+            await channel.default_exchange.publish(
+                aio_pika.Message(body=message.encode()),
+                routing_key=self.engine_to_worker_queues[worker_id].name,
+            )
 
+    async def consume(self, worker_id: WorkerId, callback: Callable[[str], None]) -> None:
+        """Start consuming messages from the RabbitMQ instance for the specified worker."""
+        async with self.connection:
+            queue = self.worker_to_engine_queues[worker_id]
             async with queue.iterator() as queue_iter:
                 async for message in queue_iter:
                     async with message.process():
                         callback(message.body.decode())
-
-    async def close(self) -> None:
-        await self.connection.close()
