@@ -1,5 +1,5 @@
 import asyncio
-from typing import Callable
+from typing import Awaitable, Callable
 
 import aio_pika
 
@@ -34,11 +34,15 @@ class RabbitMQConnector(CoreConnector):
                 routing_key=self.engine_to_worker_queues[worker_id].name,
             )
 
-    async def consume(self, worker_id: WorkerId, callback: Callable[[str], None]) -> None:
+    async def consume(self, worker_id: WorkerId, callback: Callable[[str], Awaitable[None]]) -> None:
         """Start consuming messages from the RabbitMQ instance for the specified worker."""
         async with self.connection:
             queue = self.worker_to_engine_queues[worker_id]
             async with queue.iterator() as queue_iter:
                 async for message in queue_iter:
                     async with message.process():
-                        callback(message.body.decode())
+                        await callback(message.body.decode())
+
+    async def close(self) -> None:
+        """Close the connection to the RabbitMQ instance."""
+        await self.connection.close()
