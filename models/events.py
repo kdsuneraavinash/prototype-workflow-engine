@@ -1,25 +1,31 @@
 import abc
-from dataclasses import dataclass
 
-from models.worker import WorkerInfo
+from pydantic import BaseModel
 
-
-@dataclass
-class WorkerEvent(abc.ABC):
-    worker_id: str
+from models.task import Task, TaskDefinition
+from models.values import TaskId
+from models.worker import WorkerState
 
 
-@dataclass
-class WorkerRegistrationEvent(WorkerEvent):
-    info: WorkerInfo
+class EngineEvent(BaseModel, abc.ABC):
+    pass
 
 
-@dataclass
-class TaskCompletionEvent(WorkerEvent):
-    task_id: str
-    result: str
+class WorkerRegistrationEvent(EngineEvent):
+    state: WorkerState
+    """initial state of the worker"""
 
 
-@dataclass
-class WorkerUpdateEvent(WorkerEvent):
-    info: WorkerInfo
+class TaskCompletionEvent(EngineEvent):
+    task_id: TaskId
+    """id of the task that completed"""
+
+
+class WorkerUpdateEvent(EngineEvent):
+    state: WorkerState
+    """updated state of the worker"""
+
+
+class WorkflowSubmissionEvent(EngineEvent):
+    tasks: list[TaskDefinition]
+    """list of tasks to execute as part of the workflow"""

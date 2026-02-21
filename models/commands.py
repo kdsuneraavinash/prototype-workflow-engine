@@ -1,13 +1,21 @@
 import abc
-from dataclasses import dataclass
+
+from pydantic import BaseModel
+
+from models.task import TaskDefinition
+from models.values import TaskId, WorkerId
 
 
-@dataclass
-class WorkerCommand(abc.ABC):
-    worker_id: str
+class EngineCommand(BaseModel, abc.ABC):
+    pass
 
 
-@dataclass
-class StartTaskCommand(WorkerCommand):
-    task_id: str
-    task_data: dict
+class StartTaskCommand(EngineCommand):
+    worker_id: WorkerId
+    """id of the worker to start the task on"""
+
+    task_id: TaskId
+    """id of the task to start"""
+
+    task_definition: TaskDefinition
+    """definition of the task to start"""
