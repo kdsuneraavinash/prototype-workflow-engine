@@ -11,4 +11,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["ruff>=0.15.2"]
+dev = [
+    "pyright>=1.1.408",
+    "ruff>=0.15.2",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pyright]
+pythonVersion = "3.11"
