@@ -50,6 +50,9 @@ class TaskCompletionEvent(EngineEvent):
     energy_consumed: float
     """energy consumed by the task in watt-seconds"""
 
+    result: str
+    """result of the task execution, e.g. output data or error message"""
+
 
 class WorkerUpdateEvent(EngineEvent):
     type: EngineCommandTypes = "worker_update"

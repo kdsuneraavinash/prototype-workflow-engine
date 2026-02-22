@@ -14,6 +14,7 @@ from models.events import (
 from models.values import TaskId, WorkerId
 from models.worker import WorkerState
 from models.task import Task, TaskState
+from loguru import logger
 
 
 TIME_BETWEEN_SCHEDULING = 1.0
@@ -48,10 +49,12 @@ class CoreEngine:
 
     async def emit(self, command: EngineCommand):
         """Emit a command back to the workers using the provided callback."""
+        logger.info(f"Emitting command: {command}")
         await self.emit_callback(command)
 
     async def handle_worker_registration(self, event: WorkerRegistrationEvent):
         """Handle the registration of a new worker."""
+        logger.info(f"Registering new worker: {event.worker_id} with properties {event.properties}")
         self.workers[event.worker_id] = WorkerState(
             id=event.worker_id,
             is_ready=True,
@@ -63,12 +66,14 @@ class CoreEngine:
     async def handle_worker_update(self, event: WorkerUpdateEvent):
         """Handle updates from workers, such as status changes or resource availability."""
         assert event.worker_id in self.workers, f"Received update for unknown worker: {event.worker_id}"
+        logger.info(f"Updating worker: {event.worker_id} with properties {event.properties}")
         self.workers[event.worker_id].properties = event.properties
         await self.trigger_scheduling()
 
     async def handle_task_completion(self, event: TaskCompletionEvent):
         """Handle the completion of a task, including success or failure."""
         assert event.task_id in self.tasks, f"Received completion for unknown task: {event.task_id}"
+        logger.info(f"Task completed: {event.task_id} with result {event.result} and energy {event.energy_consumed}")
         current_task = self.tasks[event.task_id]
         current_task.state.is_schedulable = False
         current_task.state.is_scheduled = False
@@ -84,6 +89,7 @@ class CoreEngine:
 
     async def handle_workflow_submission(self, event: WorkflowSubmissionEvent):
         """Handle the submission of a new workflow, which may consist of multiple tasks."""
+        logger.info(f"Received workflow submission with {len(event.tasks)} tasks")
         for task_def in event.tasks:
             task_id = TaskId(value=uuid.uuid4().hex)
             self.tasks[task_id] = Task(
@@ -115,10 +121,12 @@ class CoreEngine:
         """Trigger the scheduling process to assign tasks to workers based on the current state."""
         if time.time() - self.last_scheduled_at < TIME_BETWEEN_SCHEDULING:
             return
+        logger.info("Triggering scheduling process")
         self.last_scheduled_at = time.time()
         scheduling_result = await self.scheduler.schedule(list(self.workers.values()), list(self.tasks.values()))
         if scheduling_result is None:
             return
+        logger.info(f"Scheduling result: {scheduling_result}")
         worker_id, task_id = scheduling_result
         task = self.tasks[task_id]
         assert self.workers[worker_id].is_compatible(task), f"incompatible worker {worker_id} to task {task_id}"

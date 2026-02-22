@@ -6,14 +6,15 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "aio-pika>=9.6.0",
-    "fastapi[standard]>=0.129.2",
     "gymnasium==1.0.0",
+    "loguru>=0.7.3",
     "pydantic>=2.12.5",
-    "typer>=0.24.1",
+    "tyro>=1.0.6",
 ]
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.5.1",
     "pyright>=1.1.408",
     "ruff>=0.15.2",
 ]

@@ -1,12 +1,19 @@
-import typer
-from server.core import app
+import asyncio
+from typing import Union
 
-import uvicorn
+import tyro
+
+from engine.runner import run_engine
+from models.cli import Engine, Worker
 
 
-def main():
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+async def main(config: Union[Engine, Worker]):
+    if isinstance(config, Engine):
+        await run_engine(config)
+    else:
+        raise NotImplementedError("Worker mode is not implemented yet.")
 
 
 if __name__ == "__main__":
-    typer.run(main)
+    coro = tyro.cli(main)
+    asyncio.run(coro)
