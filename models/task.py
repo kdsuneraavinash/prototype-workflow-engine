@@ -4,6 +4,9 @@ from models.values import TaskId, WorkerId
 
 
 class TaskDefinition(BaseModel):
+    id: TaskId
+    """unique identifier of the task"""
+
     command: str
     """command to execute the task"""
 
@@ -30,7 +33,7 @@ class TaskState(BaseModel):
     is_scheduled: bool
     """currently scheduled on a worker"""
 
-    executing_worker_id: WorkerId | None
+    executed_worker_id: WorkerId | None
     """id of the worker currently executing the task, if scheduled"""
 
     started_at: float | None
@@ -47,9 +50,6 @@ class TaskState(BaseModel):
 
 
 class Task(BaseModel):
-    id: TaskId
-    """unique identifier of the task"""
-
     definition: TaskDefinition
     """definition of the task"""
 

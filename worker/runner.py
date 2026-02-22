@@ -29,7 +29,7 @@ async def run_worker(config: Worker):
 
     async def send_updates_to_engine():
         while True:
-            await asyncio.sleep(5)
+            await asyncio.sleep(config.update_interval_seconds)
             event = WorkerUpdateEvent(worker_id=worker_id, properties=worker.properties)
             await send_to_engine(event)
 

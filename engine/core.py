@@ -1,7 +1,6 @@
 import abc
 import time
 from typing import Awaitable, Callable
-import uuid
 
 from models.commands import EngineCommand, StartTaskCommand
 from models.events import (
@@ -81,7 +80,6 @@ class CoreEngine:
         assert event.task_id in self.tasks, f"Received completion for unknown task: {event.task_id}"
         logger.info(f"Task completed: {event.task_id} with result {event.result} and energy {event.energy_consumed}")
         current_task = self.tasks[event.task_id]
-        current_task.state.executing_worker_id = None
         assert current_task.state.started_at is not None
         current_task.state.completed_at = time.time()
         current_task.state.energy_consumed = event.energy_consumed
@@ -95,14 +93,13 @@ class CoreEngine:
         """Handle the submission of a new workflow, which may consist of multiple tasks."""
         logger.info(f"Received workflow submission with {len(event.tasks)} tasks")
         for task_def in event.tasks:
-            task_id = TaskId(value=uuid.uuid4().hex)
+            task_id = task_def.id
             self.tasks[task_id] = Task(
-                id=task_id,
                 definition=task_def,
                 state=TaskState(
                     is_schedulable=False,
                     is_scheduled=False,
-                    executing_worker_id=None,
+                    executed_worker_id=None,
                     started_at=None,
                     completed_at=None,
                     energy_consumed=None,
@@ -146,7 +143,7 @@ class CoreEngine:
         )
         task.state.is_scheduled = True
         task.state.is_schedulable = False
-        task.state.executing_worker_id = worker_id
+        task.state.executed_worker_id = worker_id
         task.state.started_at = time.time()
         self.workers[worker_id].scheduled_task_id = task_id
 

@@ -29,10 +29,10 @@ class RandomSchedulingStrategy(SchedulerStrategy):
         # Randomly select a task and a compatible worker
         task = random.choice(unscheduled_tasks)
         compatible_workers_for_task = [worker for worker in compatible_workers if worker.is_compatible(task)]
-        logger.info(f"Found {len(compatible_workers_for_task)} compatible workers for task {task.id}")
+        logger.info(f"Found {len(compatible_workers_for_task)} compatible workers for task {task.definition.id}")
         if not compatible_workers_for_task:
             return None
 
         worker = random.choice(compatible_workers_for_task)
 
-        return worker.id, task.id
+        return worker.id, task.definition.id

@@ -1,6 +1,4 @@
-import uuid
-
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from models.worker import WorkerProperties
 
@@ -18,10 +16,10 @@ class Worker(CliConfig):
     rabbitmq_url: str
     """RabbitMQ connection URL"""
 
-    worker_id: str = Field(default_factory=lambda: uuid.uuid4().hex)
+    worker_id: str
     """unique worker id"""
 
-    update_interval_seconds: float = 5.0
+    update_interval_seconds: float = 60.0
     """how often to send worker updates in seconds"""
 
     properties: WorkerProperties

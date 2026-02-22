@@ -1,4 +1,5 @@
 import asyncio
+from collections import defaultdict
 import time
 
 from loguru import logger
@@ -30,7 +31,17 @@ async def run_engine(config: Engine):
             await connector.connect(event.worker_id)
         await engine.consume(event)
 
-    await connector.consume_from_workers(consume_from_workers)
+    consumer_task = asyncio.create_task(connector.consume_from_workers(consume_from_workers))
+
+    async def send_updates_to_engine():
+        while True:
+            await asyncio.sleep(1)
+            await engine.trigger_scheduling()
+
+    update_task = asyncio.create_task(send_updates_to_engine())
+
+    await consumer_task
+    await update_task
 
 
 # Gantt chart
@@ -47,30 +58,52 @@ async def run_gantt_updater(engine: CoreEngine, output_path: str = "gantt.png", 
         await asyncio.sleep(interval)
 
 
-def render_gantt(engine: CoreEngine, output_path: str = "gantt.png") -> None:
-    """Render a Gantt chart of task execution and save it to disk."""
+def render_gantt(engine: "CoreEngine", output_path: str = "gantt.png") -> None:
+    """Render a Gantt chart grouped by Worker (each Worker on the y-axis)."""
 
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(12, 7))
 
-    # Start time as a vertical line
     start_time = engine.engine_start_time
+    current_time = time.time()
+
+    # Reference lines
     ax.axvline(  # pyright: ignore[reportUnknownMemberType]
         start_time, color="green", linestyle="--", label="Start Time"
     )
-    # Current time as a vertical line
-    current_time = time.time()
     ax.axvline(  # pyright: ignore[reportUnknownMemberType]
         current_time, color="red", linestyle="--", label="Current Time"
     )
 
-    for task_id, task in engine.tasks.items():
-        if task.state.started_at is not None:
-            start = task.state.started_at
-            end = task.state.completed_at if task.state.completed_at is not None else time.time()
-            ax.barh(str(task_id), end - start, left=start, color="blue")  # pyright: ignore[reportUnknownMemberType]
+    by_worker: dict[str, list[tuple[str, float, float]]] = defaultdict(list)
 
-    ax.set_xbound(start_time - 1, current_time + 1)
-    ax.set_title("Task Execution Gantt Chart")  # pyright: ignore[reportUnknownMemberType]
+    for task_id, task in engine.tasks.items():
+        if task.state.started_at is None:
+            continue
+        worker_id = task.state.executed_worker_id
+        ended_at = task.state.completed_at or current_time
+        by_worker[str(worker_id)].append((str(task_id), float(task.state.started_at), float(ended_at)))
+
+    # If you want stable ordering:
+    worker_ids = sorted(by_worker.keys())
+
+    y_positions = {worker_id: i for i, worker_id in enumerate(worker_ids)}
+    bar_height = 0.6
+
+    for worker_id in worker_ids:
+        y = y_positions[worker_id]
+        for task_id, st, ended_at in by_worker[worker_id]:
+            duration = max(0.0, ended_at - st)
+            ax.barh(y, duration, left=st, height=bar_height, alpha=0.85)  # pyright: ignore[reportUnknownMemberType]
+
+    ax.set_yticks(list(y_positions.values()))
+    ax.set_yticklabels(worker_ids)
+
+    ax.set_xlim(start_time - 1, current_time + 1)
+    ax.set_xlabel("Time (unix seconds)")  # pyright: ignore[reportUnknownMemberType]
+    ax.set_ylabel("Worker")  # pyright: ignore[reportUnknownMemberType]
+    ax.set_title("Task Execution Gantt Chart (by Worker)")  # pyright: ignore[reportUnknownMemberType]
+    ax.legend(loc="upper right")  # pyright: ignore[reportUnknownMemberType]
+
     plt.tight_layout()
-    plt.savefig(output_path)
+    plt.savefig(output_path, dpi=200)
     plt.close(fig)
