@@ -1,5 +1,7 @@
 import asyncio
 
+from loguru import logger
+
 from models.cli import Worker
 from models.commands import EngineCommand
 from models.events import EngineEvent, WorkerRegistrationEvent, WorkerUpdateEvent
@@ -16,6 +18,7 @@ async def run_worker(config: Worker):
     await connector.connect(worker_id)
 
     async def send_to_engine(event: EngineEvent) -> None:
+        logger.info(f"Emitting event to engine: {event}")
         await connector.send_to_engine(event.model_dump_json())
 
     worker = CoreWorker(emit_callback=send_to_engine, properties=config.properties)

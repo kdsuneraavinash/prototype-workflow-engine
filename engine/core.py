@@ -81,8 +81,6 @@ class CoreEngine:
         assert event.task_id in self.tasks, f"Received completion for unknown task: {event.task_id}"
         logger.info(f"Task completed: {event.task_id} with result {event.result} and energy {event.energy_consumed}")
         current_task = self.tasks[event.task_id]
-        current_task.state.is_schedulable = False
-        current_task.state.is_scheduled = False
         current_task.state.executing_worker_id = None
         assert current_task.state.started_at is not None
         current_task.state.completed_at = time.time()
