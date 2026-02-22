@@ -119,7 +119,8 @@ class CoreEngine:
                 dep_id not in self.tasks or self.tasks[dep_id].state.completed_at is not None
                 for dep_id in task.definition.dependencies
             ):
-                task.state.is_schedulable = True
+                if not task.state.is_scheduled:
+                    task.state.is_schedulable = True
 
     async def trigger_scheduling(self):
         """Trigger the scheduling process to assign tasks to workers based on the current state."""
@@ -144,6 +145,7 @@ class CoreEngine:
             )
         )
         task.state.is_scheduled = True
+        task.state.is_schedulable = False
         task.state.executing_worker_id = worker_id
         task.state.started_at = time.time()
         self.workers[worker_id].scheduled_task_id = task_id
