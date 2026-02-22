@@ -5,13 +5,11 @@ from models.values import WorkerId
 
 
 class CoreConnector(abc.ABC):
-    """
-    Base class for Queue (RabbitMQ, Redis, etc.) implementations.
-    """
+    """Base class for Connectors (eg: RabbitMQ)"""
 
     @abc.abstractmethod
     async def connect(self, worker_id: WorkerId) -> None:
-        """Connect to the queue for the specified worker, creating it if it does not already exist."""
+        """Connect to the connector for the specified worker, creating it if it does not already exist."""
         raise NotImplementedError()
 
     @abc.abstractmethod

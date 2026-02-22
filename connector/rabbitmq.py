@@ -25,6 +25,9 @@ class RabbitMQConnector(CoreConnector):
 
     async def connect(self, worker_id: WorkerId) -> None:
         assert self.channel is not None, "Connection must be initialized before connecting to a worker."
+        if worker_id in self.worker_queues:
+            logger.info(f"Already connected to worker {worker_id}")
+            return
         self.worker_queues[worker_id] = await self.channel.declare_queue("worker:" + worker_id.value)
         logger.info(f"Worker queue declared for worker {worker_id}")
 

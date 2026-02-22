@@ -3,13 +3,16 @@ from typing import Union
 
 import tyro
 
+from admin.admin import submit_workflow
 from engine.runner import run_engine
-from models.cli import Engine, Worker
+from models.cli import Engine, Submit, Worker
 
 
-async def main(config: Union[Engine, Worker]):
+async def main(config: Union[Engine, Worker, Submit]):
     if isinstance(config, Engine):
         await run_engine(config)
+    if isinstance(config, Submit):
+        await submit_workflow(config)
     else:
         raise NotImplementedError("Worker mode is not implemented yet.")
 

@@ -33,3 +33,11 @@ class Worker(CliConfig):
 
     available_memory_gb: float
     """available memory in GB"""
+
+
+class Submit(CliConfig):
+    rabbitmq_url: str
+    """RabbitMQ connection URL"""
+
+    workflow_file: str
+    """path to the workflow file to submit"""

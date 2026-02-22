@@ -8,20 +8,19 @@ from connector.rabbitmq import RabbitMQConnector
 
 async def run_engine(config: Engine):
     scheduler = RandomSchedulingStrategy()
-    queue = RabbitMQConnector(url=config.rabbitmq_url)
-    await queue.initialize()
+    connector = RabbitMQConnector(url=config.rabbitmq_url)
+    await connector.initialize()
 
     async def send_to_worker(command: EngineCommand) -> None:
-        if command.worker_id not in queue.worker_queues:
-            await queue.connect(command.worker_id)
-        await queue.send_to_worker(command.worker_id, command.model_dump_json())
+        await connector.connect(command.worker_id)
+        await connector.send_to_worker(command.worker_id, command.model_dump_json())
 
     engine = CoreEngine(emit_callback=send_to_worker, scheduler=scheduler)
 
     async def consume_from_workers(msg: str) -> None:
         event = EngineEvent.parse(msg)
         if isinstance(event, WorkerRegistrationEvent):
-            await queue.connect(event.worker_id)
+            await connector.connect(event.worker_id)
         await engine.consume(event)
 
-    await queue.consume_from_workers(consume_from_workers)
+    await connector.consume_from_workers(consume_from_workers)
