@@ -38,14 +38,14 @@ class CoreEngine:
     async def consume(self, event: EngineEvent):
         """Process an incoming event from a worker and dispatch it to the appropriate handler method."""
         if isinstance(event, WorkerRegistrationEvent):
-            return self.handle_worker_registration(event)
+            return await self.handle_worker_registration(event)
         if isinstance(event, WorkerUpdateEvent):
-            return self.handle_worker_update(event)
+            return await self.handle_worker_update(event)
         if isinstance(event, TaskCompletionEvent):
-            return self.handle_task_completion(event)
+            return await self.handle_task_completion(event)
         if isinstance(event, WorkflowSubmissionEvent):
-            return self.handle_workflow_submission(event)
-        raise ValueError(f"Unknown event type: {type(event)}")
+            return await self.handle_workflow_submission(event)
+        logger.warning(f"Received unknown event type: {event.type}")
 
     async def emit(self, command: EngineCommand):
         """Emit a command back to the workers using the provided callback."""

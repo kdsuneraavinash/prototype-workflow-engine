@@ -1,7 +1,8 @@
 import abc
 from typing import Literal
 
-from pydantic import BaseModel
+from loguru import logger
+from pydantic import BaseModel, ValidationError
 
 from models.task import TaskDefinition
 from models.values import TaskId, WorkerId
@@ -19,16 +20,20 @@ class EngineEvent(BaseModel, abc.ABC):
     @staticmethod
     def parse(raw: str) -> "EngineEvent":
         """Parse a raw JSON string into an EngineEvent instance."""
-        data = EngineEvent.model_validate_json(raw)
-        if data.type == "worker_registration":
-            return WorkerRegistrationEvent.model_validate(data)
-        elif data.type == "worker_update":
-            return WorkerUpdateEvent.model_validate(data)
-        elif data.type == "task_completion":
-            return TaskCompletionEvent.model_validate(data)
-        elif data.type == "workflow_submission":
-            return WorkflowSubmissionEvent.model_validate(data)
-        raise ValueError(f"Unknown event type: {data.type}")
+        logger.info(f"Parsing event from raw data: {raw}")
+        try:
+            data = EngineEvent.model_validate_json(raw)
+            if data.type == "worker_registration":
+                return WorkerRegistrationEvent.model_validate_json(raw)
+            elif data.type == "worker_update":
+                return WorkerUpdateEvent.model_validate_json(raw)
+            elif data.type == "task_completion":
+                return TaskCompletionEvent.model_validate_json(raw)
+            elif data.type == "workflow_submission":
+                return WorkflowSubmissionEvent.model_validate_json(raw)
+        except ValidationError as e:
+            logger.error(f"Failed to parse event: {e}")
+        return NoOpEvent()
 
 
 class WorkerRegistrationEvent(EngineEvent):
@@ -69,3 +74,7 @@ class WorkflowSubmissionEvent(EngineEvent):
 
     tasks: list[TaskDefinition]
     """list of tasks to execute as part of the workflow"""
+
+
+class NoOpEvent(EngineEvent):
+    type: EngineCommandTypes = "not_set"

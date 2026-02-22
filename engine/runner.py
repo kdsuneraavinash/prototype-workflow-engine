@@ -19,7 +19,7 @@ async def run_engine(config: Engine):
     engine = CoreEngine(emit_callback=send_to_worker, scheduler=scheduler)
 
     async def consume_from_workers(msg: str) -> None:
-        event = EngineEvent.model_validate_json(msg)
+        event = EngineEvent.parse(msg)
         if isinstance(event, WorkerRegistrationEvent):
             await queue.connect(event.worker_id)
         await engine.consume(event)
