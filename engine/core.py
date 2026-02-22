@@ -65,7 +65,13 @@ class CoreEngine:
 
     async def handle_worker_update(self, event: WorkerUpdateEvent):
         """Handle updates from workers, such as status changes or resource availability."""
-        assert event.worker_id in self.workers, f"Received update for unknown worker: {event.worker_id}"
+        if event.worker_id not in self.workers:
+            # Assume this is a worker registration
+            logger.info(f"Received update for unknown worker {event.worker_id}, treating as registration")
+            await self.handle_worker_registration(
+                WorkerRegistrationEvent(worker_id=event.worker_id, properties=event.properties)
+            )
+            return
         logger.info(f"Updating worker: {event.worker_id} with properties {event.properties}")
         self.workers[event.worker_id].properties = event.properties
         await self.trigger_scheduling()

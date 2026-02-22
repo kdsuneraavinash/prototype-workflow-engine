@@ -2,6 +2,8 @@ import uuid
 
 from pydantic import BaseModel, Field
 
+from models.worker import WorkerProperties
+
 
 class CliConfig(BaseModel):
     pass
@@ -19,20 +21,11 @@ class Worker(CliConfig):
     worker_id: str = Field(default_factory=lambda: uuid.uuid4().hex)
     """unique worker id"""
 
-    update_interval_seconds: float
+    update_interval_seconds: float = 5.0
     """how often to send worker updates in seconds"""
 
-    estimated_power_consumption_rate: float
-    """estimated power consumption rate in watts"""
-
-    estimated_cpu_speed_mips: float
-    """estimated CPU speed in MIPS"""
-
-    core_count: float
-    """number of CPU cores"""
-
-    available_memory_gb: float
-    """available memory in GB"""
+    properties: WorkerProperties
+    """properties of the worker, such as estimated CPU speed and power consumption rate"""
 
 
 class Submit(CliConfig):

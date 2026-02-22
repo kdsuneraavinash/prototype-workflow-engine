@@ -21,7 +21,7 @@ class EngineCommand(BaseModel, abc.ABC):
         """Parse a raw JSON string into an EngineCommand instance."""
         data = EngineCommand.model_validate_json(raw)
         if data.type == "start_task":
-            return StartTaskCommand.model_validate(data)
+            return StartTaskCommand.model_validate_json(raw)
         raise ValueError(f"Unknown command type: {data.type}")
 
 
