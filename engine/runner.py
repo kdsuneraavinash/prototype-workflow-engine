@@ -48,7 +48,7 @@ async def run_engine(config: Engine):
 # ----------------------------------
 
 
-async def run_gantt_updater(engine: CoreEngine, output_path: str = "gantt.png", interval: float = 1.0) -> None:
+async def run_gantt_updater(engine: CoreEngine, output_path: str = "gantt.png", interval: float = 0.1) -> None:
     """Continuously render a Gantt chart to disk at a fixed interval."""
     while True:
         try:
@@ -80,8 +80,10 @@ def render_gantt(engine: "CoreEngine", output_path: str = "gantt.png") -> None:
         if task.state.started_at is None:
             continue
         worker_id = task.state.executed_worker_id
+        if worker_id is None:
+            continue
         ended_at = task.state.completed_at or current_time
-        by_worker[str(worker_id)].append((str(task_id), float(task.state.started_at), float(ended_at)))
+        by_worker[worker_id.value].append((str(task_id), float(task.state.started_at), float(ended_at)))
 
     # If you want stable ordering:
     worker_ids = sorted(by_worker.keys())
@@ -93,7 +95,9 @@ def render_gantt(engine: "CoreEngine", output_path: str = "gantt.png") -> None:
         y = y_positions[worker_id]
         for task_id, st, ended_at in by_worker[worker_id]:
             duration = max(0.0, ended_at - st)
-            ax.barh(y, duration, left=st, height=bar_height, alpha=0.85)  # pyright: ignore[reportUnknownMemberType]
+            ax.barh(  # pyright: ignore[reportUnknownMemberType]
+                y, duration, left=st, height=bar_height, alpha=0.85, color=generate_color_from_string(task_id)
+            )
 
     ax.set_yticks(list(y_positions.values()))
     ax.set_yticklabels(worker_ids)
@@ -102,8 +106,13 @@ def render_gantt(engine: "CoreEngine", output_path: str = "gantt.png") -> None:
     ax.set_xlabel("Time (unix seconds)")  # pyright: ignore[reportUnknownMemberType]
     ax.set_ylabel("Worker")  # pyright: ignore[reportUnknownMemberType]
     ax.set_title("Task Execution Gantt Chart (by Worker)")  # pyright: ignore[reportUnknownMemberType]
-    ax.legend(loc="upper right")  # pyright: ignore[reportUnknownMemberType]
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=200)
     plt.close(fig)
+
+
+def generate_color_from_string(s: str) -> str:
+    """Generate a hex color code from a string."""
+    hash_value = abs(hash(s)) % (256**3)
+    return f"#{hash_value:06x}"

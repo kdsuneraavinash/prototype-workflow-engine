@@ -77,7 +77,9 @@ class CoreEngine:
 
     async def handle_task_completion(self, event: TaskCompletionEvent):
         """Handle the completion of a task, including success or failure."""
-        assert event.task_id in self.tasks, f"Received completion for unknown task: {event.task_id}"
+        if event.task_id not in self.tasks:
+            logger.warning(f"Received completion for unknown task: {event.task_id}")
+            return
         logger.info(f"Task completed: {event.task_id} with result {event.result} and energy {event.energy_consumed}")
         current_task = self.tasks[event.task_id]
         assert current_task.state.started_at is not None

@@ -36,6 +36,6 @@ class CoreWorker:
         mock_exec_time = command.task_definition.estimated_length_mi / self.properties.estimated_cpu_speed_mips
         mock_energy = mock_exec_time * self.properties.estimated_power_consumption_rate
         logger.info(f"Mock executing task {command.task_id} for {mock_exec_time:.2f} seconds")
-        await asyncio.sleep(mock_exec_time)
+        await asyncio.sleep(mock_exec_time / 10)
         logger.info(f"Completed task {command.task_id}")
         await self.emit(TaskCompletionEvent(task_id=command.task_id, energy_consumed=mock_energy, result="OK"))
