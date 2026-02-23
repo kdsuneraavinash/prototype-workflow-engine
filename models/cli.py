@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel
 
 from models.worker import WorkerProperties
@@ -10,6 +12,9 @@ class CliConfig(BaseModel):
 class Engine(CliConfig):
     rabbitmq_url: str
     """RabbitMQ connection URL"""
+
+    algorithm: Literal["random", "drl"] = "random"
+    """scheduling algorithm to use"""
 
 
 class Worker(CliConfig):
@@ -37,6 +42,9 @@ class Submit(CliConfig):
 class AutoRun(CliConfig):
     rabbitmq_url: str
     """RabbitMQ connection URL"""
+
+    algorithm: Literal["random", "drl"] = "random"
+    """scheduling algorithm to use"""
 
     input_file: str
     """path to the Input JSON file (see models/input.py)"""

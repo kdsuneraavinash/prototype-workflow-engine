@@ -38,7 +38,7 @@ class WorkerState(BaseModel):
             and self.properties.available_memory_gb >= task.definition.req_memory_gb
         )
 
-    def est_execution_time(self, task: Task) -> float | None:
+    def est_execution_time(self, task: Task) -> float:
         """
         returns the estimated execution time in seconds for the given task based on the worker's
         estimated CPU speed, or None if the worker is not compatible with the task
@@ -46,7 +46,7 @@ class WorkerState(BaseModel):
         assert self.is_compatible(task)
         return task.definition.estimated_length_mi / self.properties.estimated_cpu_speed_mips
 
-    def est_energy_consumption(self, task: Task) -> float | None:
+    def est_energy_consumption(self, task: Task) -> float:
         """
         returns the estimated energy consumption in watt-seconds for the given task based on the worker's
         estimated power consumption rate and execution time, or None if the worker is not compatible with the task

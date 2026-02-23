@@ -91,7 +91,15 @@ async def auto_run(config: AutoRun) -> None:
     def stop_when(engine: CoreEngine) -> bool:
         return submissions_done.is_set() and engine.all_tasks_completed()
 
-    engine_task = asyncio.create_task(run_engine(Engine(rabbitmq_url=config.rabbitmq_url), stop_when=stop_when))
+    engine_task = asyncio.create_task(
+        run_engine(
+            Engine(
+                rabbitmq_url=config.rabbitmq_url,
+                algorithm=config.algorithm,
+            ),
+            stop_when=stop_when,
+        )
+    )
 
     worker_specs = build_worker_properties(parsed)
     worker_tasks: list[asyncio.Task[None]] = []

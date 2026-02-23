@@ -1,12 +1,14 @@
 import asyncio
 from collections import defaultdict
+import json
 import time
 
 from loguru import logger
 
-from typing import Callable
+from typing import Any, Callable
 
-from engine.core import CoreEngine
+from engine.core import CoreEngine, SchedulerStrategy
+from engine.strategies.drl import DRLScheduler
 from engine.strategies.random import RandomSchedulingStrategy
 from models.cli import Engine
 from models.commands import EngineCommand
@@ -16,7 +18,11 @@ import matplotlib.pyplot as plt
 
 
 async def run_engine(config: Engine, stop_when: Callable[[CoreEngine], bool] | None = None):
-    scheduler = RandomSchedulingStrategy()
+    scheduler: SchedulerStrategy = RandomSchedulingStrategy()
+    if config.algorithm == "drl":
+        scheduler = DRLScheduler()
+    logger.info(f"Starting engine with {config.algorithm} scheduling algorithm")
+
     connector = RabbitMQConnector(url=config.rabbitmq_url)
     await connector.initialize()
 
@@ -63,6 +69,13 @@ async def run_engine(config: Engine, stop_when: Callable[[CoreEngine], bool] | N
         await connector.close()
         await asyncio.gather(consumer_task, update_task, gantt_task, stop_task, return_exceptions=True)
 
+    # dump all tasks
+    all_tasks: list[dict[str, Any]] = []
+    for task in engine.tasks.values():
+        all_tasks.append(task.model_dump())
+    with open("tasks_dump.json", "w") as f:
+        json.dump(all_tasks, f, indent=2)
+
 
 # Gantt chart
 # ----------------------------------
@@ -86,14 +99,6 @@ def render_gantt(engine: "CoreEngine", output_path: str = "gantt.png") -> None:
     start_time = engine.engine_start_time
     current_time = time.time()
 
-    # Reference lines
-    ax.axvline(  # pyright: ignore[reportUnknownMemberType]
-        start_time, color="green", linestyle="--", label="Start Time"
-    )
-    ax.axvline(  # pyright: ignore[reportUnknownMemberType]
-        current_time, color="red", linestyle="--", label="Current Time"
-    )
-
     by_worker: dict[str, list[tuple[str, float, float]]] = defaultdict(list)
 
     for task_id, task in engine.tasks.items():
@@ -106,7 +111,7 @@ def render_gantt(engine: "CoreEngine", output_path: str = "gantt.png") -> None:
         by_worker[worker_id.value].append((str(task_id), float(task.state.started_at), float(ended_at)))
 
     # If you want stable ordering:
-    worker_ids = sorted(by_worker.keys())
+    worker_ids = sorted(by_worker.keys(), key=lambda wid: int(wid.strip("vm-")))
 
     y_positions = {worker_id: i for i, worker_id in enumerate(worker_ids)}
     bar_height = 0.6
@@ -116,13 +121,18 @@ def render_gantt(engine: "CoreEngine", output_path: str = "gantt.png") -> None:
         for task_id, st, ended_at in by_worker[worker_id]:
             duration = max(0.0, ended_at - st)
             ax.barh(  # pyright: ignore[reportUnknownMemberType]
-                y, duration, left=st, height=bar_height, alpha=0.85, color=generate_color_from_string(task_id)
+                y,
+                duration,
+                left=st - start_time,
+                height=bar_height,
+                alpha=0.85,
+                color=generate_color_from_string(task_id),
             )
 
     ax.set_yticks(list(y_positions.values()))
     ax.set_yticklabels(worker_ids)
 
-    ax.set_xlim(start_time - 1, current_time + 1)
+    ax.set_xlim(0, current_time - start_time + 5)
     ax.set_xlabel("Time (unix seconds)")  # pyright: ignore[reportUnknownMemberType]
     ax.set_ylabel("Worker")  # pyright: ignore[reportUnknownMemberType]
     ax.set_title("Task Execution Gantt Chart (by Worker)")  # pyright: ignore[reportUnknownMemberType]

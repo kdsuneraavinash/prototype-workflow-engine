@@ -11,6 +11,8 @@ dependencies = [
     "matplotlib>=3.10.8",
     "plotly>=6.5.2",
     "pydantic>=2.12.5",
+    "torch==2.6.0",
+    "torch-geometric==2.6.1",
     "tyro>=1.0.6",
 ]
 
