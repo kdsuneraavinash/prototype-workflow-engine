@@ -4,6 +4,7 @@ import asyncio
 from collections import defaultdict
 
 from connector.rabbitmq import RabbitMQConnector
+from engine.core import CoreEngine
 from engine.runner import run_engine
 from models.cli import AutoRun, Engine, Submit, Worker
 from models.events import WorkflowSubmissionEvent
@@ -85,7 +86,12 @@ async def auto_run(config: AutoRun) -> None:
 
     await purge_queues(config, parsed)
 
-    engine_task = asyncio.create_task(run_engine(Engine(rabbitmq_url=config.rabbitmq_url)))
+    submissions_done = asyncio.Event()
+
+    def stop_when(engine: CoreEngine) -> bool:
+        return submissions_done.is_set() and engine.all_tasks_completed()
+
+    engine_task = asyncio.create_task(run_engine(Engine(rabbitmq_url=config.rabbitmq_url), stop_when=stop_when))
 
     worker_specs = build_worker_properties(parsed)
     worker_tasks: list[asyncio.Task[None]] = []
@@ -121,11 +127,15 @@ async def auto_run(config: AutoRun) -> None:
             submit_tasks.append(asyncio.create_task(submit_one(workflow.id, delay)))
 
         await asyncio.gather(*submit_tasks)
+        submissions_done.set()
 
     submit_task = asyncio.create_task(submitter())
 
     await submit_task
-    await asyncio.gather(engine_task, *worker_tasks)
+    await engine_task
+    for task in worker_tasks:
+        task.cancel()
+    await asyncio.gather(*worker_tasks, return_exceptions=True)
 
 
 async def purge_queues(config: AutoRun, parsed: Input) -> None:

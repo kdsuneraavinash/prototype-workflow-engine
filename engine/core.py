@@ -149,6 +149,11 @@ class CoreEngine:
         task.state.started_at = time.time()
         self.workers[worker_id].scheduled_task_id = task_id
 
+    def all_tasks_completed(self) -> bool:
+        if not self.tasks:
+            return False
+        return all(task.state.completed_at is not None for task in self.tasks.values())
+
 
 class SchedulerStrategy(abc.ABC):
     """

@@ -4,6 +4,8 @@ import time
 
 from loguru import logger
 
+from typing import Callable
+
 from engine.core import CoreEngine
 from engine.strategies.random import RandomSchedulingStrategy
 from models.cli import Engine
@@ -13,7 +15,7 @@ from connector.rabbitmq import RabbitMQConnector
 import matplotlib.pyplot as plt
 
 
-async def run_engine(config: Engine):
+async def run_engine(config: Engine, stop_when: Callable[[CoreEngine], bool] | None = None):
     scheduler = RandomSchedulingStrategy()
     connector = RabbitMQConnector(url=config.rabbitmq_url)
     await connector.initialize()
@@ -23,13 +25,16 @@ async def run_engine(config: Engine):
         await connector.send_to_worker(command.worker_id, command.model_dump_json())
 
     engine = CoreEngine(emit_callback=send_to_worker, scheduler=scheduler)
-    asyncio.create_task(run_gantt_updater(engine, output_path="gantt.png", interval=1.0))
+    gantt_task = asyncio.create_task(run_gantt_updater(engine, output_path="gantt.png", interval=1.0))
+    stop_event = asyncio.Event()
 
     async def consume_from_workers(msg: str) -> None:
         event = EngineEvent.parse(msg)
         if isinstance(event, WorkerRegistrationEvent):
             await connector.connect(event.worker_id)
         await engine.consume(event)
+        if stop_when is not None and stop_when(engine):
+            stop_event.set()
 
     consumer_task = asyncio.create_task(connector.consume_from_workers(consume_from_workers))
 
@@ -40,8 +45,23 @@ async def run_engine(config: Engine):
 
     update_task = asyncio.create_task(send_updates_to_engine())
 
-    await consumer_task
-    await update_task
+    async def stop_watcher() -> None:
+        if stop_when is None:
+            return
+        while not stop_event.is_set():
+            await asyncio.sleep(0.5)
+            if stop_when(engine):
+                stop_event.set()
+
+    stop_task = asyncio.create_task(stop_watcher())
+
+    await stop_event.wait() if stop_when is not None else asyncio.gather(consumer_task, update_task)
+
+    if stop_when is not None:
+        for task in (consumer_task, update_task, gantt_task, stop_task):
+            task.cancel()
+        await connector.close()
+        await asyncio.gather(consumer_task, update_task, gantt_task, stop_task, return_exceptions=True)
 
 
 # Gantt chart
