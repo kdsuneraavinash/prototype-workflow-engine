@@ -9,7 +9,10 @@ from typing import Any, Callable
 
 from engine.core import CoreEngine, SchedulerStrategy
 from engine.strategies.drl import DRLScheduler
+from engine.strategies.ferpts import FerptsSchedulingStrategy
+from engine.strategies.heft import HeftSchedulingStrategy
 from engine.strategies.random import RandomSchedulingStrategy
+from engine.strategies.round_robin import RoundRobinSchedulingStrategy
 from models.cli import Engine
 from models.commands import EngineCommand
 from models.events import EngineEvent, WorkerRegistrationEvent
@@ -21,6 +24,12 @@ async def run_engine(config: Engine, stop_when: Callable[[CoreEngine], bool] | N
     scheduler: SchedulerStrategy = RandomSchedulingStrategy()
     if config.algorithm == "drl":
         scheduler = DRLScheduler()
+    if config.algorithm == "heft":
+        scheduler = HeftSchedulingStrategy()
+    if config.algorithm == "ferpts":
+        scheduler = FerptsSchedulingStrategy()
+    if config.algorithm == "rr":
+        scheduler = RoundRobinSchedulingStrategy()
     logger.info(f"Starting engine with {config.algorithm} scheduling algorithm")
 
     connector = RabbitMQConnector(url=config.rabbitmq_url)

@@ -13,7 +13,7 @@ class Engine(CliConfig):
     rabbitmq_url: str
     """RabbitMQ connection URL"""
 
-    algorithm: Literal["random", "drl"] = "random"
+    algorithm: Literal["random", "drl", "heft", "rr", "ferpts"] = "random"
     """scheduling algorithm to use"""
 
 
@@ -43,7 +43,7 @@ class AutoRun(CliConfig):
     rabbitmq_url: str
     """RabbitMQ connection URL"""
 
-    algorithm: Literal["random", "drl"] = "random"
+    algorithm: Literal["random", "drl", "heft", "rr", "ferpts"] = "random"
     """scheduling algorithm to use"""
 
     input_file: str

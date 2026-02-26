@@ -1,0 +1,7237 @@
+[
+  {
+    "definition": {
+      "id": {
+        "value": "0_0"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 137458,
+      "req_memory_gb": 9.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875850.7680697,
+      "completed_at": 1771875865.5103328,
+      "energy_consumed": 27774.48830682881,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_1"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_0"
+        }
+      ],
+      "estimated_length_mi": 113737,
+      "req_memory_gb": 6.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876026.519793,
+      "completed_at": 1771876027.9459455,
+      "energy_consumed": 3226.8840144981878,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_2"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_0"
+        }
+      ],
+      "estimated_length_mi": 91253,
+      "req_memory_gb": 3.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876082.2903929,
+      "completed_at": 1771876083.6104794,
+      "energy_consumed": 2258.9346782988005,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_3"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_0"
+        }
+      ],
+      "estimated_length_mi": 152214,
+      "req_memory_gb": 3.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876103.0229123,
+      "completed_at": 1771876104.6865082,
+      "energy_consumed": 3768.0019629225735,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_4"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_0"
+        }
+      ],
+      "estimated_length_mi": 154312,
+      "req_memory_gb": 2.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876043.4679503,
+      "completed_at": 1771876045.5207138,
+      "energy_consumed": 3819.9371864776444,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_5"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_1"
+        },
+        {
+          "value": "0_2"
+        }
+      ],
+      "estimated_length_mi": 111377,
+      "req_memory_gb": 4.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876085.9498615,
+      "completed_at": 1771876087.1662455,
+      "energy_consumed": 2757.0969465648855,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_6"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_1"
+        },
+        {
+          "value": "0_2"
+        },
+        {
+          "value": "0_3"
+        },
+        {
+          "value": "0_5"
+        }
+      ],
+      "estimated_length_mi": 75737,
+      "req_memory_gb": 7.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876105.455206,
+      "completed_at": 1771876106.6661363,
+      "energy_consumed": 2148.768778902637,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_7"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_2"
+        },
+        {
+          "value": "0_5"
+        }
+      ],
+      "estimated_length_mi": 122557,
+      "req_memory_gb": 7.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876090.808803,
+      "completed_at": 1771876092.4137902,
+      "energy_consumed": 3477.1202349706286,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_8"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_2"
+        },
+        {
+          "value": "0_5"
+        }
+      ],
+      "estimated_length_mi": 75640,
+      "req_memory_gb": 10.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876088.3579476,
+      "completed_at": 1771876165.856152,
+      "energy_consumed": 15283.666978484565,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_9"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_1"
+        },
+        {
+          "value": "0_5"
+        },
+        {
+          "value": "0_6"
+        },
+        {
+          "value": "0_7"
+        },
+        {
+          "value": "0_8"
+        }
+      ],
+      "estimated_length_mi": 91440,
+      "req_memory_gb": 1.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876167.0685933,
+      "completed_at": 1771876168.2682707,
+      "energy_consumed": 2263.5637949836423,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_10"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_5"
+        },
+        {
+          "value": "0_6"
+        }
+      ],
+      "estimated_length_mi": 139199,
+      "req_memory_gb": 1.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876107.9985979,
+      "completed_at": 1771876109.522273,
+      "energy_consumed": 3445.8203925845146,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "0_11"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "0_3"
+        }
+      ],
+      "estimated_length_mi": 108935,
+      "req_memory_gb": 5.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876106.666666,
+      "completed_at": 1771876108.030847,
+      "energy_consumed": 3090.644294463192,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_12"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 84822,
+      "req_memory_gb": 3.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875863.2106493,
+      "completed_at": 1771875864.1409674,
+      "energy_consumed": 2099.737622682661,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_13"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_12"
+        }
+      ],
+      "estimated_length_mi": 107231,
+      "req_memory_gb": 7.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875996.8283896,
+      "completed_at": 1771875998.1732607,
+      "energy_consumed": 3042.299337582802,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_14"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_12"
+        }
+      ],
+      "estimated_length_mi": 86779,
+      "req_memory_gb": 1.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876011.0222766,
+      "completed_at": 1771876012.20805,
+      "energy_consumed": 2148.1824427480915,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_15"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_13"
+        }
+      ],
+      "estimated_length_mi": 127557,
+      "req_memory_gb": 3.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876020.5655928,
+      "completed_at": 1771876021.9621549,
+      "energy_consumed": 3157.62693565976,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_16"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_14"
+        }
+      ],
+      "estimated_length_mi": 63911,
+      "req_memory_gb": 1.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876049.4566457,
+      "completed_at": 1771876050.731582,
+      "energy_consumed": 1582.0934569247547,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_17"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_14"
+        },
+        {
+          "value": "1_15"
+        }
+      ],
+      "estimated_length_mi": 103226,
+      "req_memory_gb": 10.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876044.6566174,
+      "completed_at": 1771876114.1864624,
+      "energy_consumed": 20857.638914873714,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_18"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_12"
+        }
+      ],
+      "estimated_length_mi": 88070,
+      "req_memory_gb": 7.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876017.0020788,
+      "completed_at": 1771876018.2015023,
+      "energy_consumed": 2498.67391576053,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_19"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_12"
+        }
+      ],
+      "estimated_length_mi": 100563,
+      "req_memory_gb": 7.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876014.706993,
+      "completed_at": 1771876015.9699697,
+      "energy_consumed": 2853.1184851893513,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_20"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_17"
+        }
+      ],
+      "estimated_length_mi": 110837,
+      "req_memory_gb": 6.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876115.3972507,
+      "completed_at": 1771876116.7869034,
+      "energy_consumed": 3144.6067991501063,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_21"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_19"
+        }
+      ],
+      "estimated_length_mi": 144779,
+      "req_memory_gb": 7.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876058.0314217,
+      "completed_at": 1771876059.8470814,
+      "energy_consumed": 4107.59067616548,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_22"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_14"
+        },
+        {
+          "value": "1_15"
+        },
+        {
+          "value": "1_16"
+        },
+        {
+          "value": "1_19"
+        },
+        {
+          "value": "1_21"
+        }
+      ],
+      "estimated_length_mi": 116671,
+      "req_memory_gb": 9.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876073.8238983,
+      "completed_at": 1771876152.9040136,
+      "energy_consumed": 23574.308699719364,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_23"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_13"
+        },
+        {
+          "value": "1_19"
+        },
+        {
+          "value": "1_21"
+        }
+      ],
+      "estimated_length_mi": 137974,
+      "req_memory_gb": 9.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876065.3195105,
+      "completed_at": 1771876135.4602265,
+      "energy_consumed": 27878.750233863422,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "1_24"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "1_14"
+        },
+        {
+          "value": "1_18"
+        }
+      ],
+      "estimated_length_mi": 112638,
+      "req_memory_gb": 1.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876036.2184124,
+      "completed_at": 1771876037.4505017,
+      "energy_consumed": 2788.3125408942205,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_25"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 125028,
+      "req_memory_gb": 1.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875865.403789,
+      "completed_at": 1771875866.7716548,
+      "energy_consumed": 3095.0224645583426,
+      "qos_penalty": 27.419742822647095
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_26"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_25"
+        }
+      ],
+      "estimated_length_mi": 80532,
+      "req_memory_gb": 7.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875886.696174,
+      "completed_at": 1771875887.90632,
+      "energy_consumed": 2284.8098987626545,
+      "qos_penalty": 48.712127685546875
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_27"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_26"
+        }
+      ],
+      "estimated_length_mi": 147614,
+      "req_memory_gb": 2.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875900.2781148,
+      "completed_at": 1771875901.891801,
+      "energy_consumed": 3654.1306434023995,
+      "qos_penalty": 62.294068574905396
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_28"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_25"
+        }
+      ],
+      "estimated_length_mi": 16681,
+      "req_memory_gb": 1.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875924.3154826,
+      "completed_at": 1771875924.5018568,
+      "energy_consumed": 412.9320610687023,
+      "qos_penalty": 86.33143639564514
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_29"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_25"
+        }
+      ],
+      "estimated_length_mi": 29740,
+      "req_memory_gb": 9.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875874.39191,
+      "completed_at": 1771875883.9614558,
+      "energy_consumed": 6009.204864359214,
+      "qos_penalty": 36.40786385536194
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_30"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_25"
+        }
+      ],
+      "estimated_length_mi": 85402,
+      "req_memory_gb": 7.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875883.4004476,
+      "completed_at": 1771875884.5313072,
+      "energy_consumed": 2422.9788776402947,
+      "qos_penalty": 45.416401386260986
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_31"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_28"
+        }
+      ],
+      "estimated_length_mi": 110895,
+      "req_memory_gb": 3.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875926.7249565,
+      "completed_at": 1771875927.9395728,
+      "energy_consumed": 2745.1652126499453,
+      "qos_penalty": 88.74091029167175
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_32"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_27"
+        },
+        {
+          "value": "2_31"
+        }
+      ],
+      "estimated_length_mi": 94525,
+      "req_memory_gb": 5.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875932.4957118,
+      "completed_at": 1771875933.679231,
+      "energy_consumed": 2681.811648543932,
+      "qos_penalty": 94.51166558265686
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_33"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_29"
+        }
+      ],
+      "estimated_length_mi": 94326,
+      "req_memory_gb": 6.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875885.5753827,
+      "completed_at": 1771875886.760661,
+      "energy_consumed": 2676.1657292838395,
+      "qos_penalty": 47.591336488723755
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_34"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_30"
+        },
+        {
+          "value": "2_31"
+        },
+        {
+          "value": "2_33"
+        }
+      ],
+      "estimated_length_mi": 114443,
+      "req_memory_gb": 7.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875933.6538267,
+      "completed_at": 1771875935.1157951,
+      "energy_consumed": 3246.9142607174103,
+      "qos_penalty": 95.66978049278259
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_35"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_27"
+        },
+        {
+          "value": "2_31"
+        }
+      ],
+      "estimated_length_mi": 108234,
+      "req_memory_gb": 4.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875934.8241765,
+      "completed_at": 1771875936.0073087,
+      "energy_consumed": 2679.2931297709924,
+      "qos_penalty": 96.84013032913208
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_36"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_26"
+        }
+      ],
+      "estimated_length_mi": 113900,
+      "req_memory_gb": 6.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875891.2974055,
+      "completed_at": 1771875892.7260175,
+      "energy_consumed": 3231.5085614298214,
+      "qos_penalty": 53.31335926055908
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_37"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_31"
+        }
+      ],
+      "estimated_length_mi": 132558,
+      "req_memory_gb": 9.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875929.033656,
+      "completed_at": 1771875944.1381063,
+      "energy_consumed": 26784.404115996258,
+      "qos_penalty": 91.0496096611023
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_38"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_36"
+        }
+      ],
+      "estimated_length_mi": 35428,
+      "req_memory_gb": 9.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875902.5316808,
+      "completed_at": 1771875916.816919,
+      "energy_consumed": 7158.510757717492,
+      "qos_penalty": 64.54763460159302
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_39"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_27"
+        },
+        {
+          "value": "2_33"
+        }
+      ],
+      "estimated_length_mi": 111860,
+      "req_memory_gb": 10.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875910.464137,
+      "completed_at": 1771875927.2540743,
+      "energy_consumed": 22602.2076707203,
+      "qos_penalty": 72.48009085655212
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_40"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_28"
+        },
+        {
+          "value": "2_39"
+        }
+      ],
+      "estimated_length_mi": 124120,
+      "req_memory_gb": 1.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875937.1882384,
+      "completed_at": 1771875938.5463448,
+      "energy_consumed": 3072.545256270447,
+      "qos_penalty": 99.20419216156006
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "2_41"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "2_34"
+        },
+        {
+          "value": "2_35"
+        },
+        {
+          "value": "2_38"
+        },
+        {
+          "value": "2_39"
+        },
+        {
+          "value": "2_40"
+        }
+      ],
+      "estimated_length_mi": 100797,
+      "req_memory_gb": 9.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875941.809909,
+      "completed_at": 1771875954.0401688,
+      "energy_consumed": 20366.840037418147,
+      "qos_penalty": 103.82586288452148
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_42"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 88598,
+      "req_memory_gb": 2.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875864.2875698,
+      "completed_at": 1771875865.2575042,
+      "energy_consumed": 2193.211123227917,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_43"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_42"
+        }
+      ],
+      "estimated_length_mi": 129726,
+      "req_memory_gb": 10.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876034.9411895,
+      "completed_at": 1771876109.2620344,
+      "energy_consumed": 26212.175865294666,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_44"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_42"
+        }
+      ],
+      "estimated_length_mi": 97313,
+      "req_memory_gb": 9.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876032.5396266,
+      "completed_at": 1771876098.4116056,
+      "energy_consumed": 19662.86997193639,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_45"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_43"
+        }
+      ],
+      "estimated_length_mi": 124802,
+      "req_memory_gb": 8.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876110.4201949,
+      "completed_at": 1771876188.46424,
+      "energy_consumed": 25217.242282507013,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_46"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_42"
+        }
+      ],
+      "estimated_length_mi": 109287,
+      "req_memory_gb": 1.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876061.647301,
+      "completed_at": 1771876063.6120067,
+      "energy_consumed": 2705.3597600872413,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_47"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_42"
+        }
+      ],
+      "estimated_length_mi": 89244,
+      "req_memory_gb": 3.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876007.5758665,
+      "completed_at": 1771876008.5510447,
+      "energy_consumed": 2209.202617230098,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_48"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_44"
+        },
+        {
+          "value": "3_45"
+        },
+        {
+          "value": "3_47"
+        }
+      ],
+      "estimated_length_mi": 115660,
+      "req_memory_gb": 6.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876189.3196208,
+      "completed_at": 1771876190.7684586,
+      "energy_consumed": 3281.442319710036,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_49"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_48"
+        }
+      ],
+      "estimated_length_mi": 134538,
+      "req_memory_gb": 1.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876191.7735965,
+      "completed_at": 1771876193.2458296,
+      "energy_consumed": 3330.439040348964,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_50"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_44"
+        },
+        {
+          "value": "3_45"
+        },
+        {
+          "value": "3_46"
+        },
+        {
+          "value": "3_47"
+        },
+        {
+          "value": "3_49"
+        }
+      ],
+      "estimated_length_mi": 115148,
+      "req_memory_gb": 10.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876195.563008,
+      "completed_at": 1771876207.9576328,
+      "energy_consumed": 23266.574368568756,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_51"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_46"
+        }
+      ],
+      "estimated_length_mi": 44059,
+      "req_memory_gb": 2.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876072.6297638,
+      "completed_at": 1771876073.1152618,
+      "energy_consumed": 1090.6644492911669,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_52"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_45"
+        },
+        {
+          "value": "3_49"
+        },
+        {
+          "value": "3_51"
+        }
+      ],
+      "estimated_length_mi": 89096,
+      "req_memory_gb": 2.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876194.3381832,
+      "completed_at": 1771876195.563228,
+      "energy_consumed": 2205.53893129771,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_53"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_46"
+        }
+      ],
+      "estimated_length_mi": 112993,
+      "req_memory_gb": 3.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876077.5287986,
+      "completed_at": 1771876078.767801,
+      "energy_consumed": 2797.100436205016,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_54"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_45"
+        }
+      ],
+      "estimated_length_mi": 105923,
+      "req_memory_gb": 10.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876190.5391088,
+      "completed_at": 1771876202.2403877,
+      "energy_consumed": 21402.589335827877,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "3_55"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "3_44"
+        },
+        {
+          "value": "3_51"
+        },
+        {
+          "value": "3_52"
+        },
+        {
+          "value": "3_54"
+        }
+      ],
+      "estimated_length_mi": 43263,
+      "req_memory_gb": 8.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876203.0473812,
+      "completed_at": 1771876209.9872396,
+      "energy_consumed": 8741.635173058934,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_56"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 110700,
+      "req_memory_gb": 2.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875848.5522077,
+      "completed_at": 1771875849.7655861,
+      "energy_consumed": 2740.338058887677,
+      "qos_penalty": 10.568161487579346
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_57"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_56"
+        }
+      ],
+      "estimated_length_mi": 51911,
+      "req_memory_gb": 5.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875877.7670867,
+      "completed_at": 1771875878.4270651,
+      "energy_consumed": 1472.790526184227,
+      "qos_penalty": 39.78304052352905
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_58"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_57"
+        }
+      ],
+      "estimated_length_mi": 146376,
+      "req_memory_gb": 1.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875880.0271728,
+      "completed_at": 1771875881.6268108,
+      "energy_consumed": 3623.484405670665,
+      "qos_penalty": 42.043126583099365
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_59"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_56"
+        }
+      ],
+      "estimated_length_mi": 110251,
+      "req_memory_gb": 3.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875873.25958,
+      "completed_at": 1771875874.4661353,
+      "energy_consumed": 2729.223227917121,
+      "qos_penalty": 35.27553367614746
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_60"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_56"
+        }
+      ],
+      "estimated_length_mi": 74724,
+      "req_memory_gb": 6.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875872.2040334,
+      "completed_at": 1771875873.1401966,
+      "energy_consumed": 2120.0284964379453,
+      "qos_penalty": 34.21998715400696
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_61"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_58"
+        }
+      ],
+      "estimated_length_mi": 85262,
+      "req_memory_gb": 3.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875935.9740446,
+      "completed_at": 1771875937.18863,
+      "energy_consumed": 2110.6296619411123,
+      "qos_penalty": 97.98999834060669
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_62"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_58"
+        }
+      ],
+      "estimated_length_mi": 51472,
+      "req_memory_gb": 3.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875899.15178,
+      "completed_at": 1771875899.717148,
+      "energy_consumed": 1274.170556161396,
+      "qos_penalty": 61.167733669281006
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_63"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_58"
+        },
+        {
+          "value": "4_61"
+        }
+      ],
+      "estimated_length_mi": 82934,
+      "req_memory_gb": 7.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875942.9610143,
+      "completed_at": 1771875944.139001,
+      "energy_consumed": 2352.958130233721,
+      "qos_penalty": 104.97696805000305
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_64"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_59"
+        }
+      ],
+      "estimated_length_mi": 91358,
+      "req_memory_gb": 3.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875890.1660287,
+      "completed_at": 1771875891.296858,
+      "energy_consumed": 2261.533914940022,
+      "qos_penalty": 52.18198251724243
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_65"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_56"
+        }
+      ],
+      "estimated_length_mi": 63602,
+      "req_memory_gb": 8.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875878.8963776,
+      "completed_at": 1771875896.5699947,
+      "energy_consumed": 12851.292797006548,
+      "qos_penalty": 40.912331342697144
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_66"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_59"
+        }
+      ],
+      "estimated_length_mi": 90016,
+      "req_memory_gb": 9.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875876.6430883,
+      "completed_at": 1771875893.5550673,
+      "energy_consumed": 18188.4527595884,
+      "qos_penalty": 38.65904211997986
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_67"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_66"
+        }
+      ],
+      "estimated_length_mi": 44254,
+      "req_memory_gb": 2.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875916.2518072,
+      "completed_at": 1771875916.886073,
+      "energy_consumed": 1095.491603053435,
+      "qos_penalty": 78.26776099205017
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_68"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_56"
+        }
+      ],
+      "estimated_length_mi": 54124,
+      "req_memory_gb": 5.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875912.7558954,
+      "completed_at": 1771875913.4360147,
+      "energy_consumed": 1535.5765529308837,
+      "qos_penalty": 74.77184915542603
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_69"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_62"
+        },
+        {
+          "value": "4_63"
+        },
+        {
+          "value": "4_64"
+        },
+        {
+          "value": "4_66"
+        }
+      ],
+      "estimated_length_mi": 61506,
+      "req_memory_gb": 7.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875947.6872966,
+      "completed_at": 1771875948.4602828,
+      "energy_consumed": 1745.0146231721035,
+      "qos_penalty": 109.70325040817261
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_70"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_66"
+        },
+        {
+          "value": "4_69"
+        }
+      ],
+      "estimated_length_mi": 79918,
+      "req_memory_gb": 8.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875951.1405408,
+      "completed_at": 1771875974.5406735,
+      "energy_consumed": 16148.071094480823,
+      "qos_penalty": 113.15649461746216
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_71"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_56"
+        }
+      ],
+      "estimated_length_mi": 130554,
+      "req_memory_gb": 8.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875901.4100327,
+      "completed_at": 1771875915.156433,
+      "energy_consumed": 26379.479887745558,
+      "qos_penalty": 63.425986528396606
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_72"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_58"
+        },
+        {
+          "value": "4_59"
+        },
+        {
+          "value": "4_64"
+        },
+        {
+          "value": "4_67"
+        }
+      ],
+      "estimated_length_mi": 95950,
+      "req_memory_gb": 10.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875922.0083961,
+      "completed_at": 1771875931.7453601,
+      "energy_consumed": 19387.464920486436,
+      "qos_penalty": 84.02434992790222
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_73"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_67"
+        },
+        {
+          "value": "4_69"
+        }
+      ],
+      "estimated_length_mi": 130972,
+      "req_memory_gb": 3.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875952.3028805,
+      "completed_at": 1771875953.7362883,
+      "energy_consumed": 3242.1640130861506,
+      "qos_penalty": 114.31883430480957
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_74"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_57"
+        },
+        {
+          "value": "4_59"
+        },
+        {
+          "value": "4_62"
+        },
+        {
+          "value": "4_63"
+        },
+        {
+          "value": "4_64"
+        },
+        {
+          "value": "4_69"
+        },
+        {
+          "value": "4_72"
+        }
+      ],
+      "estimated_length_mi": 83023,
+      "req_memory_gb": 4.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875949.9911542,
+      "completed_at": 1771875951.1400366,
+      "energy_consumed": 2055.2040348964015,
+      "qos_penalty": 112.00710797309875
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "4_75"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "4_56"
+        }
+      ],
+      "estimated_length_mi": 95976,
+      "req_memory_gb": 3.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875868.8056505,
+      "completed_at": 1771875869.9384356,
+      "energy_consumed": 2375.850817884406,
+      "qos_penalty": 30.821604251861572
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_76"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 54040,
+      "req_memory_gb": 8.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875853.0315948,
+      "completed_at": 1771875868.042357,
+      "energy_consumed": 10919.214218896164,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_77"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "5_76"
+        }
+      ],
+      "estimated_length_mi": 101387,
+      "req_memory_gb": 3.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875981.3658593,
+      "completed_at": 1771875982.626642,
+      "energy_consumed": 2509.7981461286804,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_78"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "5_76"
+        }
+      ],
+      "estimated_length_mi": 181699,
+      "req_memory_gb": 5.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876003.961141,
+      "completed_at": 1771876006.390831,
+      "energy_consumed": 5155.064741907261,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_79"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "5_76"
+        }
+      ],
+      "estimated_length_mi": 39453,
+      "req_memory_gb": 9.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875958.1801536,
+      "completed_at": 1771875997.997885,
+      "energy_consumed": 7971.79420018709,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_80"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "5_78"
+        }
+      ],
+      "estimated_length_mi": 97384,
+      "req_memory_gb": 8.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876019.387721,
+      "completed_at": 1771876077.5290492,
+      "energy_consumed": 19677.216089803554,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_81"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "5_79"
+        }
+      ],
+      "estimated_length_mi": 35599,
+      "req_memory_gb": 4.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876045.8537126,
+      "completed_at": 1771876046.2459028,
+      "energy_consumed": 881.240239912759,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_82"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "5_80"
+        }
+      ],
+      "estimated_length_mi": 88674,
+      "req_memory_gb": 8.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876084.72481,
+      "completed_at": 1771876162.1464972,
+      "energy_consumed": 17917.29092609916,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_83"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "5_76"
+        }
+      ],
+      "estimated_length_mi": 55579,
+      "req_memory_gb": 5.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876013.4048297,
+      "completed_at": 1771876014.104901,
+      "energy_consumed": 1576.857017872766,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_84"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "5_77"
+        },
+        {
+          "value": "5_78"
+        },
+        {
+          "value": "5_79"
+        }
+      ],
+      "estimated_length_mi": 105200,
+      "req_memory_gb": 10.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876075.0215747,
+      "completed_at": 1771876157.831676,
+      "energy_consumed": 21256.501403180544,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "5_85"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "5_83"
+        }
+      ],
+      "estimated_length_mi": 89178,
+      "req_memory_gb": 2.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876021.8456144,
+      "completed_at": 1771876022.97147,
+      "energy_consumed": 2207.5688113413307,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_86"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 64573,
+      "req_memory_gb": 1.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875860.946574,
+      "completed_at": 1771875861.6547723,
+      "energy_consumed": 1598.4810250817884,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_87"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_86"
+        }
+      ],
+      "estimated_length_mi": 97572,
+      "req_memory_gb": 4.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875976.651226,
+      "completed_at": 1771875978.9886825,
+      "energy_consumed": 2415.3592148309704,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_88"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_86"
+        }
+      ],
+      "estimated_length_mi": 52902,
+      "req_memory_gb": 6.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875963.9038038,
+      "completed_at": 1771875964.568623,
+      "energy_consumed": 1500.9066366704162,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_89"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_86"
+        }
+      ],
+      "estimated_length_mi": 56605,
+      "req_memory_gb": 5.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876025.3383021,
+      "completed_at": 1771876026.0516305,
+      "energy_consumed": 1605.9661292338458,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_90"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_86"
+        }
+      ],
+      "estimated_length_mi": 104592,
+      "req_memory_gb": 9.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875978.988339,
+      "completed_at": 1771876038.2676888,
+      "energy_consumed": 21133.650140318052,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_91"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_86"
+        }
+      ],
+      "estimated_length_mi": 109728,
+      "req_memory_gb": 9.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875967.420595,
+      "completed_at": 1771876018.1995585,
+      "energy_consumed": 22171.420018709076,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_92"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_90"
+        }
+      ],
+      "estimated_length_mi": 167839,
+      "req_memory_gb": 2.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876038.600729,
+      "completed_at": 1771876040.5504665,
+      "energy_consumed": 4154.793129770992,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_93"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_88"
+        }
+      ],
+      "estimated_length_mi": 102068,
+      "req_memory_gb": 10.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876033.7398932,
+      "completed_at": 1771876103.190736,
+      "energy_consumed": 20623.655753040224,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_94"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_87"
+        },
+        {
+          "value": "6_90"
+        }
+      ],
+      "estimated_length_mi": 42838,
+      "req_memory_gb": 7.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876055.5381956,
+      "completed_at": 1771876056.2979326,
+      "energy_consumed": 1215.3763279590053,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_95"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_86"
+        }
+      ],
+      "estimated_length_mi": 92979,
+      "req_memory_gb": 1.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875973.099524,
+      "completed_at": 1771875974.2467725,
+      "energy_consumed": 2301.661177753544,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_96"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_89"
+        },
+        {
+          "value": "6_94"
+        }
+      ],
+      "estimated_length_mi": 157619,
+      "req_memory_gb": 9.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876071.410534,
+      "completed_at": 1771876147.4426427,
+      "energy_consumed": 31848.179607109447,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_97"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_91"
+        },
+        {
+          "value": "6_94"
+        }
+      ],
+      "estimated_length_mi": 121888,
+      "req_memory_gb": 5.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876059.2187169,
+      "completed_at": 1771876061.6476398,
+      "energy_consumed": 3458.1397325334333,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_98"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_88"
+        },
+        {
+          "value": "6_89"
+        },
+        {
+          "value": "6_90"
+        },
+        {
+          "value": "6_97"
+        }
+      ],
+      "estimated_length_mi": 92978,
+      "req_memory_gb": 10.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876068.9218192,
+      "completed_at": 1771876140.0510142,
+      "energy_consumed": 18786.94855004677,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_99"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_86"
+        }
+      ],
+      "estimated_length_mi": 134124,
+      "req_memory_gb": 1.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876024.1287577,
+      "completed_at": 1771876025.5964878,
+      "energy_consumed": 3320.1906215921485,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_100"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_88"
+        },
+        {
+          "value": "6_97"
+        },
+        {
+          "value": "6_98"
+        }
+      ],
+      "estimated_length_mi": 117594,
+      "req_memory_gb": 8.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876141.2630434,
+      "completed_at": 1771876197.278744,
+      "energy_consumed": 23760.808231992516,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_101"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_91"
+        },
+        {
+          "value": "6_92"
+        },
+        {
+          "value": "6_98"
+        }
+      ],
+      "estimated_length_mi": 84240,
+      "req_memory_gb": 2.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876142.475506,
+      "completed_at": 1771876143.7844079,
+      "energy_consumed": 2085.330425299891,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_102"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_90"
+        },
+        {
+          "value": "6_91"
+        },
+        {
+          "value": "6_92"
+        },
+        {
+          "value": "6_100"
+        }
+      ],
+      "estimated_length_mi": 122517,
+      "req_memory_gb": 3.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876198.0298965,
+      "completed_at": 1771876199.36785,
+      "energy_consumed": 3032.863576881134,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_103"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_90"
+        },
+        {
+          "value": "6_91"
+        },
+        {
+          "value": "6_94"
+        }
+      ],
+      "estimated_length_mi": 180986,
+      "req_memory_gb": 4.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876060.435966,
+      "completed_at": 1771876062.4154296,
+      "energy_consumed": 4480.242311886587,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "6_104"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "6_91"
+        },
+        {
+          "value": "6_98"
+        },
+        {
+          "value": "6_101"
+        },
+        {
+          "value": "6_102"
+        }
+      ],
+      "estimated_length_mi": 82418,
+      "req_memory_gb": 3.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876200.5964358,
+      "completed_at": 1771876201.8216784,
+      "energy_consumed": 2040.2274809160303,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_105"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 151260,
+      "req_memory_gb": 6.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875858.6772547,
+      "completed_at": 1771875860.573459,
+      "energy_consumed": 4291.466066741657,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_106"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_105"
+        }
+      ],
+      "estimated_length_mi": 113198,
+      "req_memory_gb": 6.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876000.4367862,
+      "completed_at": 1771876001.857723,
+      "energy_consumed": 3211.591801024872,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_107"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_105"
+        }
+      ],
+      "estimated_length_mi": 88569,
+      "req_memory_gb": 8.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876008.6926937,
+      "completed_at": 1771876068.292804,
+      "energy_consumed": 17896.074836295604,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_108"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_105"
+        }
+      ],
+      "estimated_length_mi": 122230,
+      "req_memory_gb": 3.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875980.1801202,
+      "completed_at": 1771875981.5186272,
+      "energy_consumed": 3025.7589967284625,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_109"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_108"
+        }
+      ],
+      "estimated_length_mi": 93137,
+      "req_memory_gb": 2.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876027.7004735,
+      "completed_at": 1771876028.980959,
+      "energy_consumed": 2305.5724100327157,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_110"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_106"
+        }
+      ],
+      "estimated_length_mi": 115706,
+      "req_memory_gb": 4.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876037.4046154,
+      "completed_at": 1771876038.7167988,
+      "energy_consumed": 2864.259760087241,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_111"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_106"
+        }
+      ],
+      "estimated_length_mi": 141912,
+      "req_memory_gb": 3.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876048.245982,
+      "completed_at": 1771876049.796608,
+      "energy_consumed": 3512.9797164667393,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_112"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_107"
+        },
+        {
+          "value": "7_108"
+        },
+        {
+          "value": "7_110"
+        }
+      ],
+      "estimated_length_mi": 42384,
+      "req_memory_gb": 5.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876070.114117,
+      "completed_at": 1771876070.648246,
+      "energy_consumed": 1202.495688038995,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_113"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_105"
+        }
+      ],
+      "estimated_length_mi": 93698,
+      "req_memory_gb": 4.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875995.642633,
+      "completed_at": 1771875996.8285992,
+      "energy_consumed": 2319.4597600872407,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_114"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_108"
+        },
+        {
+          "value": "7_113"
+        }
+      ],
+      "estimated_length_mi": 68231,
+      "req_memory_gb": 4.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876001.6084666,
+      "completed_at": 1771876002.3585892,
+      "energy_consumed": 1689.0334787350055,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_115"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_113"
+        }
+      ],
+      "estimated_length_mi": 94965,
+      "req_memory_gb": 3.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876012.2075791,
+      "completed_at": 1771876013.4053094,
+      "energy_consumed": 2350.823882224646,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_116"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_114"
+        }
+      ],
+      "estimated_length_mi": 147397,
+      "req_memory_gb": 6.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876018.1986215,
+      "completed_at": 1771876020.050061,
+      "energy_consumed": 4181.867141607299,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_117"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_108"
+        },
+        {
+          "value": "7_110"
+        },
+        {
+          "value": "7_111"
+        }
+      ],
+      "estimated_length_mi": 136615,
+      "req_memory_gb": 8.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876062.8366356,
+      "completed_at": 1771876129.0026913,
+      "energy_consumed": 27604.153414405988,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_118"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_105"
+        }
+      ],
+      "estimated_length_mi": 100923,
+      "req_memory_gb": 5.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875977.8274884,
+      "completed_at": 1771875979.0927887,
+      "energy_consumed": 2863.332208473941,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_119"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_106"
+        },
+        {
+          "value": "7_108"
+        }
+      ],
+      "estimated_length_mi": 52326,
+      "req_memory_gb": 2.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876015.8318012,
+      "completed_at": 1771876016.4080956,
+      "energy_consumed": 1295.311014176663,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "7_120"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "7_114"
+        }
+      ],
+      "estimated_length_mi": 92126,
+      "req_memory_gb": 9.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876028.980841,
+      "completed_at": 1771876089.6764667,
+      "energy_consumed": 18614.795135640787,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "8_121"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 79803,
+      "req_memory_gb": 8.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875847.428725,
+      "completed_at": 1771875859.077897,
+      "energy_consumed": 16124.834424695977,
+      "qos_penalty": 9.444678783416748
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "9_122"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 17315,
+      "req_memory_gb": 1.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875851.900854,
+      "completed_at": 1771875852.094244,
+      "energy_consumed": 428.62649945474374,
+      "qos_penalty": 13.916807889938354
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "9_123"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "9_122"
+        }
+      ],
+      "estimated_length_mi": 111888,
+      "req_memory_gb": 1.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875907.0295417,
+      "completed_at": 1771875908.253186,
+      "energy_consumed": 2769.7465648854964,
+      "qos_penalty": 69.04549551010132
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "9_124"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "9_123"
+        }
+      ],
+      "estimated_length_mi": 64249,
+      "req_memory_gb": 4.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875920.843796,
+      "completed_at": 1771875921.5496192,
+      "energy_consumed": 1590.4605234460196,
+      "qos_penalty": 82.85974979400635
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "9_125"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "9_123"
+        }
+      ],
+      "estimated_length_mi": 126514,
+      "req_memory_gb": 6.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875923.1628063,
+      "completed_at": 1771875924.7484686,
+      "energy_consumed": 3589.3860767404076,
+      "qos_penalty": 85.1787600517273
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "9_126"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "9_124"
+        },
+        {
+          "value": "9_125"
+        }
+      ],
+      "estimated_length_mi": 96521,
+      "req_memory_gb": 1.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875927.8729222,
+      "completed_at": 1771875929.0338655,
+      "energy_consumed": 2389.3420937840783,
+      "qos_penalty": 89.88887596130371
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_127"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 134374,
+      "req_memory_gb": 8.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875855.2833433,
+      "completed_at": 1771875874.3921666,
+      "energy_consumed": 27151.341440598688,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_128"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_127"
+        }
+      ],
+      "estimated_length_mi": 95680,
+      "req_memory_gb": 6.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876089.6761382,
+      "completed_at": 1771876090.878157,
+      "energy_consumed": 2714.5806774153234,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_129"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_127"
+        }
+      ],
+      "estimated_length_mi": 166261,
+      "req_memory_gb": 9.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876022.9712625,
+      "completed_at": 1771876085.3094168,
+      "energy_consumed": 33594.36482694106,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_130"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_127"
+        }
+      ],
+      "estimated_length_mi": 126394,
+      "req_memory_gb": 7.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876039.782953,
+      "completed_at": 1771876041.3674238,
+      "energy_consumed": 3585.981502312211,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_131"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_130"
+        }
+      ],
+      "estimated_length_mi": 114669,
+      "req_memory_gb": 7.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876054.3198974,
+      "completed_at": 1771876055.7583244,
+      "energy_consumed": 3253.326209223847,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_132"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_131"
+        }
+      ],
+      "estimated_length_mi": 94378,
+      "req_memory_gb": 1.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876056.7327814,
+      "completed_at": 1771876058.031583,
+      "energy_consumed": 2336.292911668484,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_133"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_128"
+        }
+      ],
+      "estimated_length_mi": 162957,
+      "req_memory_gb": 10.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876093.2081804,
+      "completed_at": 1771876173.4814303,
+      "energy_consumed": 32926.765201122544,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_134"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_132"
+        },
+        {
+          "value": "10_133"
+        }
+      ],
+      "estimated_length_mi": 50965,
+      "req_memory_gb": 3.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876174.4505231,
+      "completed_at": 1771876175.008459,
+      "energy_consumed": 1261.6199563794983,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_135"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_128"
+        }
+      ],
+      "estimated_length_mi": 114233,
+      "req_memory_gb": 3.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876091.9896443,
+      "completed_at": 1771876093.2385988,
+      "energy_consumed": 2827.796183206107,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_136"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_132"
+        }
+      ],
+      "estimated_length_mi": 123308,
+      "req_memory_gb": 2.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876078.6587436,
+      "completed_at": 1771876080.1195042,
+      "energy_consumed": 3052.4444929116685,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_137"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_135"
+        }
+      ],
+      "estimated_length_mi": 76637,
+      "req_memory_gb": 9.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876094.4167206,
+      "completed_at": 1771876177.0688207,
+      "energy_consumed": 15485.11880261927,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_138"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_136"
+        },
+        {
+          "value": "10_137"
+        }
+      ],
+      "estimated_length_mi": 88435,
+      "req_memory_gb": 2.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876178.167648,
+      "completed_at": 1771876179.3814986,
+      "energy_consumed": 2189.176117775354,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_139"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_127"
+        }
+      ],
+      "estimated_length_mi": 95196,
+      "req_memory_gb": 2.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876066.525516,
+      "completed_at": 1771876067.725387,
+      "energy_consumed": 2356.542202835333,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_140"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_128"
+        },
+        {
+          "value": "10_132"
+        },
+        {
+          "value": "10_135"
+        },
+        {
+          "value": "10_139"
+        }
+      ],
+      "estimated_length_mi": 111255,
+      "req_memory_gb": 6.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876095.7234735,
+      "completed_at": 1771876097.118135,
+      "energy_consumed": 3156.4660667416574,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_141"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_139"
+        },
+        {
+          "value": "10_140"
+        }
+      ],
+      "estimated_length_mi": 58235,
+      "req_memory_gb": 5.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876098.16806,
+      "completed_at": 1771876098.9010122,
+      "energy_consumed": 1652.2115985501812,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "10_142"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "10_139"
+        },
+        {
+          "value": "10_141"
+        }
+      ],
+      "estimated_length_mi": 127008,
+      "req_memory_gb": 5.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876100.5918472,
+      "completed_at": 1771876102.1847157,
+      "energy_consumed": 3603.4015748031497,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "11_143"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 93498,
+      "req_memory_gb": 7.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875839.5972962,
+      "completed_at": 1771875840.787067,
+      "energy_consumed": 2652.674165729284,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "11_144"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "11_143"
+        }
+      ],
+      "estimated_length_mi": 129962,
+      "req_memory_gb": 3.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875969.6741724,
+      "completed_at": 1771875971.0965574,
+      "energy_consumed": 3217.1618320610687,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "11_145"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "11_143"
+        }
+      ],
+      "estimated_length_mi": 174923,
+      "req_memory_gb": 10.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875965.041433,
+      "completed_at": 1771876012.7835863,
+      "energy_consumed": 35344.59120673527,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "12_146"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 75005,
+      "req_memory_gb": 10.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875857.545893,
+      "completed_at": 1771875877.904562,
+      "energy_consumed": 15155.360149672591,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "12_147"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "12_146"
+        }
+      ],
+      "estimated_length_mi": 56185,
+      "req_memory_gb": 1.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876099.3837004,
+      "completed_at": 1771876099.9996915,
+      "energy_consumed": 1390.8391494002183,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "12_148"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "12_146"
+        }
+      ],
+      "estimated_length_mi": 149937,
+      "req_memory_gb": 10.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875968.5497606,
+      "completed_at": 1771876025.3385038,
+      "energy_consumed": 30295.97006548176,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "12_149"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "12_148"
+        }
+      ],
+      "estimated_length_mi": 70740,
+      "req_memory_gb": 2.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876083.6102316,
+      "completed_at": 1771876084.603083,
+      "energy_consumed": 1751.142857142857,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "12_150"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "12_146"
+        }
+      ],
+      "estimated_length_mi": 57373,
+      "req_memory_gb": 3.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875966.2845128,
+      "completed_at": 1771875966.914753,
+      "energy_consumed": 1420.247655398037,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "12_151"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "12_150"
+        }
+      ],
+      "estimated_length_mi": 68211,
+      "req_memory_gb": 3.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875984.9776807,
+      "completed_at": 1771875985.72623,
+      "energy_consumed": 1688.5383860414395,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "12_152"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "12_147"
+        },
+        {
+          "value": "12_149"
+        }
+      ],
+      "estimated_length_mi": 67200,
+      "req_memory_gb": 7.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876101.9027042,
+      "completed_at": 1771876103.025555,
+      "energy_consumed": 1906.5616797900261,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "12_153"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "12_151"
+        }
+      ],
+      "estimated_length_mi": 68502,
+      "req_memory_gb": 7.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875997.9975498,
+      "completed_at": 1771875999.1763275,
+      "energy_consumed": 1943.5013123359581,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "13_154"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 106238,
+      "req_memory_gb": 5.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875841.9151685,
+      "completed_at": 1771875843.248,
+      "energy_consumed": 3014.1264841894763,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "13_155"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "13_154"
+        }
+      ],
+      "estimated_length_mi": 97247,
+      "req_memory_gb": 6.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875983.8020647,
+      "completed_at": 1771875985.0193722,
+      "energy_consumed": 2759.0387451568554,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "13_156"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "13_154"
+        }
+      ],
+      "estimated_length_mi": 141005,
+      "req_memory_gb": 10.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875962.7426755,
+      "completed_at": 1771876004.598315,
+      "energy_consumed": 28491.188026192704,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "13_157"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "13_155"
+        }
+      ],
+      "estimated_length_mi": 103830,
+      "req_memory_gb": 10.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876006.3068275,
+      "completed_at": 1771876064.144797,
+      "energy_consumed": 20979.681945743687,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "13_158"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "13_156"
+        }
+      ],
+      "estimated_length_mi": 93598,
+      "req_memory_gb": 10.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876009.8441575,
+      "completed_at": 1771876072.673064,
+      "energy_consumed": 18912.224508886808,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "13_159"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "13_158"
+        }
+      ],
+      "estimated_length_mi": 80948,
+      "req_memory_gb": 3.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876076.2171154,
+      "completed_at": 1771876077.528098,
+      "energy_consumed": 2003.8381679389313,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "13_160"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "13_154"
+        }
+      ],
+      "estimated_length_mi": 75393,
+      "req_memory_gb": 8.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875999.1760304,
+      "completed_at": 1771876059.2857382,
+      "energy_consumed": 15233.758652946679,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "13_161"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "13_159"
+        },
+        {
+          "value": "13_160"
+        }
+      ],
+      "estimated_length_mi": 112093,
+      "req_memory_gb": 7.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876079.8402805,
+      "completed_at": 1771876081.245516,
+      "energy_consumed": 3180.2413448318957,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "13_162"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "13_156"
+        },
+        {
+          "value": "13_158"
+        },
+        {
+          "value": "13_159"
+        }
+      ],
+      "estimated_length_mi": 98522,
+      "req_memory_gb": 4.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876087.1478605,
+      "completed_at": 1771876088.3583727,
+      "energy_consumed": 2438.8761177753545,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_163"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 99577,
+      "req_memory_gb": 10.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875859.8044348,
+      "completed_at": 1771875882.5656164,
+      "energy_consumed": 20120.329279700654,
+      "qos_penalty": 21.820388555526733
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_164"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "14_163"
+        }
+      ],
+      "estimated_length_mi": 61506,
+      "req_memory_gb": 4.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875904.7861142,
+      "completed_at": 1771875905.4620717,
+      "energy_consumed": 1522.558560523446,
+      "qos_penalty": 66.80206799507141
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_165"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "14_163"
+        }
+      ],
+      "estimated_length_mi": 141831,
+      "req_memory_gb": 5.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875909.3031685,
+      "completed_at": 1771875911.0812774,
+      "energy_consumed": 4023.9516310461195,
+      "qos_penalty": 71.31912231445312
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_166"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "14_164"
+        },
+        {
+          "value": "14_165"
+        }
+      ],
+      "estimated_length_mi": 132259,
+      "req_memory_gb": 10.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875925.4568558,
+      "completed_at": 1771875937.9338644,
+      "energy_consumed": 26723.98877455566,
+      "qos_penalty": 87.47280955314636
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_167"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "14_165"
+        }
+      ],
+      "estimated_length_mi": 108174,
+      "req_memory_gb": 5.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875919.6973333,
+      "completed_at": 1771875921.0551736,
+      "energy_consumed": 3069.053618297713,
+      "qos_penalty": 81.71328711509705
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_168"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "14_163"
+        }
+      ],
+      "estimated_length_mi": 124899,
+      "req_memory_gb": 4.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875892.4241712,
+      "completed_at": 1771875893.7919033,
+      "energy_consumed": 3091.8291166848417,
+      "qos_penalty": 54.44012498855591
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_169"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "14_165"
+        }
+      ],
+      "estimated_length_mi": 112713,
+      "req_memory_gb": 3.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875931.350604,
+      "completed_at": 1771875932.5824885,
+      "energy_consumed": 2790.1691384950927,
+      "qos_penalty": 93.36655783653259
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_170"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "14_165"
+        },
+        {
+          "value": "14_166"
+        }
+      ],
+      "estimated_length_mi": 151791,
+      "req_memory_gb": 10.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875944.13767,
+      "completed_at": 1771875961.1434126,
+      "energy_consumed": 30670.585594013093,
+      "qos_penalty": 106.1536238193512
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_171"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "14_164"
+        },
+        {
+          "value": "14_167"
+        }
+      ],
+      "estimated_length_mi": 78917,
+      "req_memory_gb": 6.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875930.1817155,
+      "completed_at": 1771875931.350872,
+      "energy_consumed": 2238.9900012498438,
+      "qos_penalty": 92.19766926765442
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "14_172"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "14_166"
+        },
+        {
+          "value": "14_170"
+        }
+      ],
+      "estimated_length_mi": 54586,
+      "req_memory_gb": 4.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875961.581985,
+      "completed_at": 1771875962.1808815,
+      "energy_consumed": 1351.2564885496183,
+      "qos_penalty": 123.59793877601624
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "15_173"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 160664,
+      "req_memory_gb": 7.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875845.2878363,
+      "completed_at": 1771875847.3010404,
+      "energy_consumed": 4558.271216097987,
+      "qos_penalty": 7.303790092468262
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "15_174"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "15_173"
+        }
+      ],
+      "estimated_length_mi": 132483,
+      "req_memory_gb": 5.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875881.1506848,
+      "completed_at": 1771875882.811224,
+      "energy_consumed": 3758.735283089614,
+      "qos_penalty": 43.16663861274719
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "15_175"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "15_173"
+        }
+      ],
+      "estimated_length_mi": 114228,
+      "req_memory_gb": 10.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875875.518537,
+      "completed_at": 1771875889.3094685,
+      "energy_consumed": 23080.68101028999,
+      "qos_penalty": 37.53449082374573
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "15_176"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "15_174"
+        },
+        {
+          "value": "15_175"
+        }
+      ],
+      "estimated_length_mi": 89667,
+      "req_memory_gb": 4.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875918.5452995,
+      "completed_at": 1771875919.89416,
+      "energy_consumed": 2219.6738276990186,
+      "qos_penalty": 80.56125330924988
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_236"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 74985,
+      "req_memory_gb": 8.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875840.7875254,
+      "completed_at": 1771875844.3009174,
+      "energy_consumed": 15151.318989710007,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_237"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_236"
+        }
+      ],
+      "estimated_length_mi": 41915,
+      "req_memory_gb": 1.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876064.0300708,
+      "completed_at": 1771876064.4921675,
+      "energy_consumed": 1037.5905125408942,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_238"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_236"
+        }
+      ],
+      "estimated_length_mi": 63405,
+      "req_memory_gb": 9.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876050.731433,
+      "completed_at": 1771876117.1556458,
+      "energy_consumed": 12811.487371375117,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_239"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_238"
+        }
+      ],
+      "estimated_length_mi": 125409,
+      "req_memory_gb": 3.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876119.0514219,
+      "completed_at": 1771876120.4213815,
+      "energy_consumed": 3104.4539803707744,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_240"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_236"
+        }
+      ],
+      "estimated_length_mi": 63397,
+      "req_memory_gb": 3.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876081.0583467,
+      "completed_at": 1771876081.7542195,
+      "energy_consumed": 1569.369574700109,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_241"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_238"
+        }
+      ],
+      "estimated_length_mi": 63852,
+      "req_memory_gb": 10.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876117.8293169,
+      "completed_at": 1771876191.774087,
+      "energy_consumed": 12901.807296538822,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_242"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_236"
+        }
+      ],
+      "estimated_length_mi": 101598,
+      "req_memory_gb": 4.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876030.167876,
+      "completed_at": 1771876031.3573053,
+      "energy_consumed": 2515.0213740458016,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_243"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_237"
+        },
+        {
+          "value": "24_239"
+        }
+      ],
+      "estimated_length_mi": 72884,
+      "req_memory_gb": 6.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876121.5883272,
+      "completed_at": 1771876122.8069901,
+      "energy_consumed": 2067.825021872266,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_244"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_237"
+        }
+      ],
+      "estimated_length_mi": 123946,
+      "req_memory_gb": 5.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876067.7252078,
+      "completed_at": 1771876069.2798743,
+      "energy_consumed": 3516.5281839770028,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_245"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_237"
+        },
+        {
+          "value": "24_238"
+        },
+        {
+          "value": "24_239"
+        },
+        {
+          "value": "24_240"
+        },
+        {
+          "value": "24_242"
+        },
+        {
+          "value": "24_243"
+        }
+      ],
+      "estimated_length_mi": 154420,
+      "req_memory_gb": 4.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876124.0261607,
+      "completed_at": 1771876125.7156193,
+      "energy_consumed": 3822.610687022901,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "24_246"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "24_236"
+        }
+      ],
+      "estimated_length_mi": 68976,
+      "req_memory_gb": 4.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876040.9911733,
+      "completed_at": 1771876041.747603,
+      "energy_consumed": 1707.475681570338,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "23_233"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 92746,
+      "req_memory_gb": 4.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875866.5354424,
+      "completed_at": 1771875867.7869415,
+      "energy_consumed": 2295.8933478735007,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "23_234"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "23_233"
+        }
+      ],
+      "estimated_length_mi": 143901,
+      "req_memory_gb": 3.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875959.314429,
+      "completed_at": 1771875960.8874097,
+      "energy_consumed": 3562.2166848418756,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "23_235"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "23_234"
+        }
+      ],
+      "estimated_length_mi": 99517,
+      "req_memory_gb": 6.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876047.0544803,
+      "completed_at": 1771876048.3009596,
+      "energy_consumed": 2823.4419447569053,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "21_223"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 101312,
+      "req_memory_gb": 5.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875856.4105778,
+      "completed_at": 1771875857.682312,
+      "energy_consumed": 2874.368703912011,
+      "qos_penalty": 18.426531553268433
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "21_224"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "21_223"
+        }
+      ],
+      "estimated_length_mi": 122316,
+      "req_memory_gb": 5.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875889.0401144,
+      "completed_at": 1771875890.5729096,
+      "energy_consumed": 3470.2827146606674,
+      "qos_penalty": 51.05606818199158
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "21_225"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "21_223"
+        }
+      ],
+      "estimated_length_mi": 48997,
+      "req_memory_gb": 9.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875887.905921,
+      "completed_at": 1771875898.8632193,
+      "energy_consumed": 9900.23573433115,
+      "qos_penalty": 49.92187476158142
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "21_226"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "21_223"
+        }
+      ],
+      "estimated_length_mi": 137637,
+      "req_memory_gb": 4.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875893.554854,
+      "completed_at": 1771875895.2961404,
+      "energy_consumed": 3407.1536532170117,
+      "qos_penalty": 55.570807695388794
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "21_227"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "21_224"
+        },
+        {
+          "value": "21_226"
+        }
+      ],
+      "estimated_length_mi": 128522,
+      "req_memory_gb": 1.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875895.7695107,
+      "completed_at": 1771875897.1760795,
+      "energy_consumed": 3181.5151581243185,
+      "qos_penalty": 57.78546452522278
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "21_228"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "21_223"
+        }
+      ],
+      "estimated_length_mi": 36745,
+      "req_memory_gb": 4.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875871.0693905,
+      "completed_at": 1771875871.504383,
+      "energy_consumed": 909.6090512540894,
+      "qos_penalty": 33.085344314575195
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "21_229"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "21_224"
+        },
+        {
+          "value": "21_228"
+        }
+      ],
+      "estimated_length_mi": 104187,
+      "req_memory_gb": 10.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875896.894163,
+      "completed_at": 1771875903.7423513,
+      "energy_consumed": 21051.816651075773,
+      "qos_penalty": 58.91011667251587
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "21_230"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "21_225"
+        }
+      ],
+      "estimated_length_mi": 138641,
+      "req_memory_gb": 4.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875917.3944604,
+      "completed_at": 1771875918.910277,
+      "energy_consumed": 3432.007306434024,
+      "qos_penalty": 79.41041421890259
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "21_231"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "21_223"
+        }
+      ],
+      "estimated_length_mi": 118120,
+      "req_memory_gb": 3.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875915.1080227,
+      "completed_at": 1771875916.399252,
+      "energy_consumed": 2924.017448200654,
+      "qos_penalty": 77.12397646903992
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_196"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 88528,
+      "req_memory_gb": 10.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875846.4193535,
+      "completed_at": 1771875855.3394654,
+      "energy_consumed": 17887.79045837231,
+      "qos_penalty": 8.435307264328003
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_197"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_196"
+        }
+      ],
+      "estimated_length_mi": 91493,
+      "req_memory_gb": 4.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875903.6607952,
+      "completed_at": 1771875904.7848227,
+      "energy_consumed": 2264.8757906215924,
+      "qos_penalty": 65.67674899101257
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_198"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_196"
+        }
+      ],
+      "estimated_length_mi": 126955,
+      "req_memory_gb": 8.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875955.7752504,
+      "completed_at": 1771875991.157379,
+      "energy_consumed": 25652.273152478952,
+      "qos_penalty": 117.79120421409607
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_199"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_196"
+        }
+      ],
+      "estimated_length_mi": 92815,
+      "req_memory_gb": 8.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875954.609399,
+      "completed_at": 1771875985.2126985,
+      "energy_consumed": 18754.01309635173,
+      "qos_penalty": 116.62535285949707
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_200"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_199"
+        }
+      ],
+      "estimated_length_mi": 69183,
+      "req_memory_gb": 4.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875986.1823888,
+      "completed_at": 1771875986.9424782,
+      "energy_consumed": 1712.5998909487457,
+      "qos_penalty": 148.1983425617218
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_201"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_199"
+        },
+        {
+          "value": "19_200"
+        }
+      ],
+      "estimated_length_mi": 178021,
+      "req_memory_gb": 2.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875987.3541758,
+      "completed_at": 1771875989.3003418,
+      "energy_consumed": 4406.84482006543,
+      "qos_penalty": 149.3701295852661
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_202"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_196"
+        }
+      ],
+      "estimated_length_mi": 178459,
+      "req_memory_gb": 4.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875946.449489,
+      "completed_at": 1771875948.401316,
+      "energy_consumed": 4417.687350054526,
+      "qos_penalty": 108.46544289588928
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_203"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_196"
+        }
+      ],
+      "estimated_length_mi": 142859,
+      "req_memory_gb": 2.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875911.6121883,
+      "completed_at": 1771875913.1746047,
+      "energy_consumed": 3536.422355507088,
+      "qos_penalty": 73.62814211845398
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_204"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_198"
+        }
+      ],
+      "estimated_length_mi": 80283,
+      "req_memory_gb": 9.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875993.296197,
+      "completed_at": 1771876050.8143528,
+      "energy_consumed": 16221.822263797943,
+      "qos_penalty": 155.31215071678162
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_205"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_199"
+        }
+      ],
+      "estimated_length_mi": 187362,
+      "req_memory_gb": 2.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875988.534229,
+      "completed_at": 1771875991.3479786,
+      "energy_consumed": 4638.07786259542,
+      "qos_penalty": 150.55018281936646
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_206"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_196"
+        }
+      ],
+      "estimated_length_mi": 135156,
+      "req_memory_gb": 8.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875953.447297,
+      "completed_at": 1771875980.8671765,
+      "energy_consumed": 27309.35079513564,
+      "qos_penalty": 115.46325087547302
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_207"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_202"
+        }
+      ],
+      "estimated_length_mi": 52121,
+      "req_memory_gb": 9.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875948.8340778,
+      "completed_at": 1771875970.6633961,
+      "energy_consumed": 10531.464920486436,
+      "qos_penalty": 110.85003161430359
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_208"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_207"
+        }
+      ],
+      "estimated_length_mi": 83981,
+      "req_memory_gb": 6.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875970.7968822,
+      "completed_at": 1771875971.944086,
+      "energy_consumed": 2382.663042119735,
+      "qos_penalty": 132.81283593177795
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_209"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_201"
+        }
+      ],
+      "estimated_length_mi": 80209,
+      "req_memory_gb": 8.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875989.6861632,
+      "completed_at": 1771876044.1872873,
+      "energy_consumed": 16206.86997193639,
+      "qos_penalty": 151.70211696624756
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_210"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_207"
+        }
+      ],
+      "estimated_length_mi": 171583,
+      "req_memory_gb": 10.0,
+      "req_core_count": 5.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875971.943714,
+      "completed_at": 1771876033.3686333,
+      "energy_consumed": 34669.7174929841,
+      "qos_penalty": 133.9596676826477
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_211"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_199"
+        },
+        {
+          "value": "19_204"
+        }
+      ],
+      "estimated_length_mi": 109948,
+      "req_memory_gb": 9.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876053.1223571,
+      "completed_at": 1771876122.3014424,
+      "energy_consumed": 22215.872778297475,
+      "qos_penalty": 215.13831090927124
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_212"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_203"
+        }
+      ],
+      "estimated_length_mi": 69756,
+      "req_memory_gb": 2.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875913.8856895,
+      "completed_at": 1771875914.6511717,
+      "energy_consumed": 1726.7842966194112,
+      "qos_penalty": 75.9016432762146
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_213"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_204"
+        }
+      ],
+      "estimated_length_mi": 37271,
+      "req_memory_gb": 7.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876051.9274209,
+      "completed_at": 1771876052.3983858,
+      "energy_consumed": 1057.432445944257,
+      "qos_penalty": 213.94337463378906
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_214"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_203"
+        }
+      ],
+      "estimated_length_mi": 106567,
+      "req_memory_gb": 6.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875939.5118413,
+      "completed_at": 1771875941.073463,
+      "energy_consumed": 3023.460692413448,
+      "qos_penalty": 101.52779507637024
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "19_215"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "19_197"
+        },
+        {
+          "value": "19_198"
+        },
+        {
+          "value": "19_206"
+        },
+        {
+          "value": "19_214"
+        }
+      ],
+      "estimated_length_mi": 55844,
+      "req_memory_gb": 9.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875992.1347106,
+      "completed_at": 1771876047.0546055,
+      "energy_consumed": 11283.726847521048,
+      "qos_penalty": 154.1506643295288
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "18_190"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 24438,
+      "req_memory_gb": 9.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875844.1636746,
+      "completed_at": 1771875851.1947992,
+      "energy_consumed": 4937.893358278765,
+      "qos_penalty": 6.179628372192383
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "18_191"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "18_190"
+        }
+      ],
+      "estimated_length_mi": 113291,
+      "req_memory_gb": 8.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875898.0181649,
+      "completed_at": 1771875909.0453274,
+      "energy_consumed": 22891.35266604303,
+      "qos_penalty": 60.03411865234375
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "18_192"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "18_190"
+        }
+      ],
+      "estimated_length_mi": 61560,
+      "req_memory_gb": 1.0,
+      "req_core_count": 10.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875882.277516,
+      "completed_at": 1771875882.9672587,
+      "energy_consumed": 1523.895310796074,
+      "qos_penalty": 44.29346966743469
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "18_193"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "18_192"
+        }
+      ],
+      "estimated_length_mi": 73469,
+      "req_memory_gb": 5.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875884.5317225,
+      "completed_at": 1771875885.455684,
+      "energy_consumed": 2084.4223222097235,
+      "qos_penalty": 46.54767632484436
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "18_194"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "18_190"
+        }
+      ],
+      "estimated_length_mi": 106257,
+      "req_memory_gb": 3.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875869.937947,
+      "completed_at": 1771875871.0996547,
+      "energy_consumed": 2630.3532170119956,
+      "qos_penalty": 31.953900814056396
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "18_195"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "18_191"
+        }
+      ],
+      "estimated_length_mi": 150607,
+      "req_memory_gb": 9.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875945.2818294,
+      "completed_at": 1771875968.1923192,
+      "energy_consumed": 30431.34892422825,
+      "qos_penalty": 107.2977831363678
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "22_232"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 57083,
+      "req_memory_gb": 3.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875862.0758467,
+      "completed_at": 1771875862.7016244,
+      "energy_consumed": 1413.0688113413303,
+      "qos_penalty": 24.091800451278687
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "17_185"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 122781,
+      "req_memory_gb": 9.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875843.0392098,
+      "completed_at": 1771875850.0476613,
+      "energy_consumed": 24808.88306828812,
+      "qos_penalty": 5.055163621902466
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "17_186"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "17_185"
+        }
+      ],
+      "estimated_length_mi": 110707,
+      "req_memory_gb": 10.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875940.6677063,
+      "completed_at": 1771875949.3204298,
+      "energy_consumed": 22369.234798877456,
+      "qos_penalty": 102.68366003036499
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "17_187"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "17_185"
+        }
+      ],
+      "estimated_length_mi": 85920,
+      "req_memory_gb": 7.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875908.170728,
+      "completed_at": 1771875909.3036726,
+      "energy_consumed": 2437.6752905886765,
+      "qos_penalty": 70.18668174743652
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "17_188"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "17_185"
+        }
+      ],
+      "estimated_length_mi": 102640,
+      "req_memory_gb": 9.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875957.0438333,
+      "completed_at": 1771875995.9658618,
+      "energy_consumed": 20739.232927970064,
+      "qos_penalty": 119.0597870349884
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "17_189"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "17_185"
+        }
+      ],
+      "estimated_length_mi": 111424,
+      "req_memory_gb": 6.0,
+      "req_core_count": 7.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875938.3394501,
+      "completed_at": 1771875939.737181,
+      "energy_consumed": 3161.260842394701,
+      "qos_penalty": 100.35540390014648
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "16_177"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 121987,
+      "req_memory_gb": 7.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875854.1586013,
+      "completed_at": 1771875855.6857119,
+      "energy_consumed": 3460.9485064366954,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "16_178"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "16_177"
+        }
+      ],
+      "estimated_length_mi": 105548,
+      "req_memory_gb": 8.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875994.4710789,
+      "completed_at": 1771876055.7559323,
+      "energy_consumed": 21326.81758652947,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "16_179"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "16_177"
+        }
+      ],
+      "estimated_length_mi": 89136,
+      "req_memory_gb": 10.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876031.3570328,
+      "completed_at": 1771876093.8509166,
+      "energy_consumed": 18010.6417212348,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "16_180"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "16_178"
+        },
+        {
+          "value": "16_179"
+        }
+      ],
+      "estimated_length_mi": 118647,
+      "req_memory_gb": 8.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771876096.9359982,
+      "completed_at": 1771876182.6224983,
+      "energy_consumed": 23973.575304022448,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "16_181"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "16_178"
+        },
+        {
+          "value": "16_180"
+        }
+      ],
+      "estimated_length_mi": 86034,
+      "req_memory_gb": 2.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876183.156808,
+      "completed_at": 1771876184.3958044,
+      "energy_consumed": 2129.740239912759,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "16_182"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "16_180"
+        }
+      ],
+      "estimated_length_mi": 177657,
+      "req_memory_gb": 3.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876184.3954525,
+      "completed_at": 1771876186.3381448,
+      "energy_consumed": 4397.83413304253,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "16_183"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "16_177"
+        }
+      ],
+      "estimated_length_mi": 140436,
+      "req_memory_gb": 3.0,
+      "req_core_count": 3.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875974.2465594,
+      "completed_at": 1771875975.7832217,
+      "energy_consumed": 3476.4418756815703,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "16_184"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "16_183"
+        }
+      ],
+      "estimated_length_mi": 74112,
+      "req_memory_gb": 2.0,
+      "req_core_count": 9.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875990.8460355,
+      "completed_at": 1771875992.1579998,
+      "energy_consumed": 1834.6154852780805,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "25_247"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [],
+      "estimated_length_mi": 75398,
+      "req_memory_gb": 6.0,
+      "req_core_count": 4.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875849.6834047,
+      "completed_at": 1771875850.6314602,
+      "energy_consumed": 2139.150856142982,
+      "qos_penalty": 11.699358463287354
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "25_248"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "25_247"
+        }
+      ],
+      "estimated_length_mi": 111092,
+      "req_memory_gb": 8.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875905.9115176,
+      "completed_at": 1771875922.0169868,
+      "energy_consumed": 22447.02712815716,
+      "qos_penalty": 67.92747139930725
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "25_249"
+      },
+      "command": "",
+      "priority": 1,
+      "dependencies": [
+        {
+          "value": "25_247"
+        }
+      ],
+      "estimated_length_mi": 75146,
+      "req_memory_gb": 6.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875894.6940815,
+      "completed_at": 1771875895.637659,
+      "energy_consumed": 2132.0012498437695,
+      "qos_penalty": 56.71003532409668
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "20_216"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [],
+      "estimated_length_mi": 55735,
+      "req_memory_gb": 4.0,
+      "req_core_count": 6.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875867.6733136,
+      "completed_at": 1771875868.3966296,
+      "energy_consumed": 1379.6995637949835,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "20_217"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "20_216"
+        }
+      ],
+      "estimated_length_mi": 166355,
+      "req_memory_gb": 4.0,
+      "req_core_count": 2.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771875975.4881704,
+      "completed_at": 1771875977.8278987,
+      "energy_consumed": 4118.057251908397,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "20_218"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "20_216"
+        }
+      ],
+      "estimated_length_mi": 46142,
+      "req_memory_gb": 8.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-5"
+      },
+      "started_at": 1771875982.5373225,
+      "completed_at": 1771876040.431808,
+      "energy_consumed": 9323.360149672591,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "20_219"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "20_216"
+        }
+      ],
+      "estimated_length_mi": 131178,
+      "req_memory_gb": 7.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771875960.43961,
+      "completed_at": 1771875962.0826364,
+      "energy_consumed": 3721.7105361829767,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "20_220"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "20_217"
+        }
+      ],
+      "estimated_length_mi": 151788,
+      "req_memory_gb": 2.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876042.1718338,
+      "completed_at": 1771876043.8322477,
+      "energy_consumed": 3757.456488549618,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "20_221"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "20_219"
+        }
+      ],
+      "estimated_length_mi": 106106,
+      "req_memory_gb": 7.0,
+      "req_core_count": 8.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-1"
+      },
+      "started_at": 1771876002.7832694,
+      "completed_at": 1771876004.1148012,
+      "energy_consumed": 3010.38145231846,
+      "qos_penalty": 0.0
+    }
+  },
+  {
+    "definition": {
+      "id": {
+        "value": "20_222"
+      },
+      "command": "",
+      "priority": 0,
+      "dependencies": [
+        {
+          "value": "20_221"
+        }
+      ],
+      "estimated_length_mi": 123019,
+      "req_memory_gb": 1.0,
+      "req_core_count": 1.0
+    },
+    "state": {
+      "is_schedulable": false,
+      "is_scheduled": true,
+      "executed_worker_id": {
+        "value": "vm-8"
+      },
+      "started_at": 1771876005.1280482,
+      "completed_at": 1771876006.4740422,
+      "energy_consumed": 3045.29040348964,
+      "qos_penalty": 0.0
+    }
+  }
+]
