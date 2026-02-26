@@ -1431,6 +1431,7 @@ dependencies = [
     { name = "matplotlib" },
     { name = "plotly" },
     { name = "pydantic" },
+    { name = "pyrapl" },
     { name = "torch" },
     { name = "torch-geometric" },
     { name = "tyro" },
@@ -1452,6 +1453,7 @@ requires-dist = [
     { name = "matplotlib", specifier = ">=3.10.8" },
     { name = "plotly", specifier = ">=6.5.2" },
     { name = "pydantic", specifier = ">=2.12.5" },
+    { name = "pyrapl", specifier = ">=0.2.3.1" },
     { name = "torch", specifier = "==2.6.0" },
     { name = "torch-geometric", specifier = "==2.6.1" },
     { name = "tyro", specifier = ">=1.0.6" },
@@ -1727,6 +1729,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f3/91/9c6ee907786a473bf81c5f53cf703ba0957b23ab84c264080fb5a450416f/pyparsing-3.3.2.tar.gz", hash = "sha256:c777f4d763f140633dcb6d8a3eda953bf7a214dc4eff598413c070bcdc117cbc", size = 6851574, upload-time = "2026-01-21T03:57:59.36Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/10/bd/c038d7cc38edc1aa5bf91ab8068b63d4308c66c4c8bb3cbba7dfbc049f9c/pyparsing-3.3.2-py3-none-any.whl", hash = "sha256:850ba148bd908d7e2411587e247a1e4f0327839c40e2e5e6d05a007ecc69911d", size = 122781, upload-time = "2026-01-21T03:57:55.912Z" },
+]
+
+[[package]]
+name = "pyrapl"
+version = "0.2.3.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f1/a0/d52262538e60ad9fca62d576277f02d0a689ad0881d8a624487d67f08d82/pyRAPL-0.2.3.1.tar.gz", hash = "sha256:c92e7e0644ceee2e55a312d515fc35de8941abd8d810095383e02183afa29b77", size = 15099, upload-time = "2019-12-19T12:00:41.755Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/93/bd/eca5e3464768e560d53b6bb7d77d6dd927035c5dece16fe157f7a04eb642/pyRAPL-0.2.3.1-py2.py3-none-any.whl", hash = "sha256:508c832f7f80fd32e9fdd1194630483c68fdde40bf540537b47502d37295ec76", size = 27803, upload-time = "2019-12-19T12:00:40.609Z" },
 ]
 
 [[package]]

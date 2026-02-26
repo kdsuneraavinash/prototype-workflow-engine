@@ -45,7 +45,7 @@ def build_task_definitions(parsed: Input, workflow_ids: set[int] | None = None) 
         task_definitions.append(
             TaskDefinition(
                 id=TaskId(value=f"{task.workflow_id}_{task.id}"),
-                command="",  # command is not needed for scheduling, so we can leave it empty
+                command=task.command or "echo 'NOP'",
                 priority=workflow_map[task.workflow_id].priority,
                 dependencies=dependencies,
                 estimated_length_mi=task.length,

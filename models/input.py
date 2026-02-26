@@ -18,6 +18,7 @@ class WorkflowInput(BaseModel):
 class TaskInput(BaseModel):
     id: int
     workflow_id: int
+    command: str | None
     length: int
     child_ids: list[int]
     req_memory_gb: int
