@@ -3,12 +3,6 @@ from typing import Any
 from pydantic import BaseModel
 
 
-class PreferenceInput(BaseModel):
-    makespan: float
-    energy_consumption: float
-    sla_penalty: float
-
-
 class WorkflowInput(BaseModel):
     id: int
     arrival_time: int
@@ -18,12 +12,11 @@ class WorkflowInput(BaseModel):
 class TaskInput(BaseModel):
     id: int
     workflow_id: int
-    command: str | None
+    command: str | None = None
     length: int
     child_ids: list[int]
     req_memory_gb: int
     req_core_count: int
-    actual_length: int
 
 
 class VmInput(BaseModel):
@@ -48,7 +41,6 @@ class HostInput(BaseModel):
 
 class Input(BaseModel):
     key: str
-    preference: PreferenceInput
     workflows: list[WorkflowInput]
     tasks: list[TaskInput]
     vms: list[VmInput]

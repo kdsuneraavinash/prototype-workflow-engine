@@ -54,9 +54,12 @@ async def run_engine(config: Engine, stop_when: Callable[[CoreEngine], bool] | N
     consumer_task = asyncio.create_task(connector.consume_from_workers(consume_from_workers))
 
     async def send_updates_to_engine():
-        while True:
-            await asyncio.sleep(1)
-            await engine.trigger_scheduling()
+        try:
+            while True:
+                await asyncio.sleep(1)
+                await engine.trigger_scheduling()
+        except asyncio.CancelledError:
+            return
 
     update_task = asyncio.create_task(send_updates_to_engine())
 
@@ -70,13 +73,17 @@ async def run_engine(config: Engine, stop_when: Callable[[CoreEngine], bool] | N
 
     stop_task = asyncio.create_task(stop_watcher())
 
-    await stop_event.wait() if stop_when is not None else asyncio.gather(consumer_task, update_task)
-
-    if stop_when is not None:
-        for task in (consumer_task, update_task, gantt_task, stop_task):
+    tasks = [consumer_task, update_task, gantt_task, stop_task]
+    try:
+        if stop_when is not None:
+            await stop_event.wait()
+        else:
+            await asyncio.gather(consumer_task, update_task, gantt_task)
+    finally:
+        for task in tasks:
             task.cancel()
         await connector.close()
-        await asyncio.gather(consumer_task, update_task, gantt_task, stop_task, return_exceptions=True)
+        await asyncio.gather(*tasks, return_exceptions=True)
 
     # dump all tasks
     all_tasks: list[dict[str, Any]] = []
@@ -92,12 +99,15 @@ async def run_engine(config: Engine, stop_when: Callable[[CoreEngine], bool] | N
 
 async def run_gantt_updater(engine: CoreEngine, output_path: str = "gantt.png", interval: float = 0.1) -> None:
     """Continuously render a Gantt chart to disk at a fixed interval."""
-    while True:
-        try:
-            render_gantt(engine, output_path=output_path)
-        except Exception:
-            logger.exception("Failed to render Gantt chart")
-        await asyncio.sleep(interval)
+    try:
+        while True:
+            try:
+                render_gantt(engine, output_path=output_path)
+            except Exception:
+                logger.exception("Failed to render Gantt chart")
+            await asyncio.sleep(interval)
+    except asyncio.CancelledError:
+        return
 
 
 def render_gantt(engine: "CoreEngine", output_path: str = "gantt.png") -> None:
